@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=20261129h" />
+    <link rel="stylesheet" href="assets/site.css?v=20261129i" />
   </head>
   <body>
     <a class="skip" href="#reports"><span lang="en">Skip to reports</span><span lang="zh">跳到报告</span></a>
@@ -31,7 +31,7 @@
           <a href="#limits"><span lang="en">Limits</span><span lang="zh">限制</span></a>
         </nav>
         <div class="controls">
-          <button type="button" id="lang-btn" lang="zh">中文</button>
+          <button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
           <button type="button" id="theme-btn"><span lang="en">Light</span><span lang="zh">浅色</span></button>
         </div>
       </div>
@@ -153,7 +153,7 @@
           <h2 id="reader-title"></h2>
         </div>
         <div class="reader-actions">
-          <button type="button" id="reader-lang" aria-label="Switch language / 切换语言">中文</button>
+          <button type="button" id="reader-lang" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
           <button type="button" id="reader-close"><span lang="en">Close</span><span lang="zh">关闭</span></button>
         </div>
       </div>
@@ -183,6 +183,6 @@
       </div>
     </footer>
 
-    <script src="assets/app.js?v=20261129h"></script>
+    <script src="assets/app.js?v=20261129i"></script>
   </body>
 </html>

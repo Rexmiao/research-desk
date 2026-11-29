@@ -26,9 +26,11 @@
   function setLang(lang) {
     root.setAttribute("data-lang", lang);
     root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
-    var btn = document.getElementById("lang-btn");
-    btn.textContent = lang === "zh" ? "English" : "中文";
-    btn.setAttribute("lang", lang === "zh" ? "en" : "zh");
+    // Both language switches are sliders: the thumb sits under the language in use.
+    ["lang-btn", "reader-lang"].forEach(function (id) {
+      var sw = document.getElementById(id);
+      if (sw) sw.setAttribute("aria-checked", String(lang === "en"));
+    });
     document.title = lang === "zh" ? "研究台 · Lévy Quant" : "Research Desk · Lévy Quant";
     var box = document.getElementById("search");
     if (box) {
@@ -495,7 +497,6 @@
     var wantEn = !zh();
     var useEn = wantEn && !!r.path_en;
     var missingEn = wantEn && !r.path_en;
-    document.getElementById("reader-lang").textContent = zh() ? "EN" : "中文";
     var links = document.getElementById("reader-links");
     links.hidden = r.source !== "equity" && !missingEn;
     links.replaceChildren();
