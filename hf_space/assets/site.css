@@ -210,6 +210,50 @@ h2 {
   margin: 0 0 1.4rem;
 }
 
+.search {
+  margin: 0 0 1.1rem;
+  max-width: 34rem;
+}
+
+.search input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+}
+
+.search input::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.search input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.note-hit {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.86rem;
+  color: var(--text-light);
+  background: var(--card-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.note-hit span {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
 .stats {
   display: flex;
   gap: 0.7rem;

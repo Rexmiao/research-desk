@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", pendingNote: null };
+  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", q: "", pendingNote: null, current: null };
 
   // The Equity Research index and its reports are read from this one public repository only.
   var EQ_INDEX = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/docs/research/index.json";
@@ -30,6 +30,11 @@
     btn.textContent = lang === "zh" ? "English" : "中文";
     btn.setAttribute("lang", lang === "zh" ? "en" : "zh");
     document.title = lang === "zh" ? "研究台 · Lévy Quant" : "Research Desk · Lévy Quant";
+    var box = document.getElementById("search");
+    if (box) {
+      box.placeholder = lang === "zh" ? "搜索标的、标题或正文，例如 NVDA、HBM、毛利率" : "Search tickers, titles or text, e.g. NVDA, HBM, gross margin";
+      box.setAttribute("aria-label", lang === "zh" ? "搜索笔记和报告" : "Search notes and reports");
+    }
     render();
     // An open note follows the language: its title and text are loaded again.
     var dialog = document.getElementById("reader");
@@ -41,6 +46,28 @@
     var q = params.get("lang");
     var note = params.get("note");
     if (note && /^[a-z0-9][a-z0-9-]{0,80}$/.test(note)) state.pendingNote = note;
+    var box = document.getElementById("search");
+    var timer = null;
+    function setQuery(value) {
+      state.q = String(value).slice(0, 80).trim();
+      if (state.q) loadBodies();
+      render();
+    }
+    box.addEventListener("input", function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        setQuery(box.value);
+      }, 150);
+    });
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      setQuery(box.value);
+    });
+    var query = params.get("q");
+    if (query) {
+      box.value = query.slice(0, 80);
+      state.q = box.value.trim();
+    }
     var lang = q === "zh" || q === "en" ? q : store("local", "lq-lang") || "en";
     setLang(lang === "zh" ? "zh" : "en");
     if (store("session", "lq-theme") === "light") root.setAttribute("data-theme", "light");
@@ -127,10 +154,64 @@
     };
   }
 
+  // ---- search: runs in the browser over the ticker, titles, summaries and the text of each note ----
+  var bodies = {}; // id -> text of the note in every language it has, loaded on the first search
+  var bodiesAsked = {};
+  function loadBodies() {
+    state.reports.concat(state.equity).forEach(function (r) {
+      if (bodiesAsked[r.id]) return;
+      bodiesAsked[r.id] = true;
+      [r.path, r.path_en].filter(Boolean).forEach(function (path) {
+        fetch(path)
+          .then(function (res) {
+            return res.ok ? res.text() : "";
+          })
+          .then(function (text) {
+            bodies[r.id] = (bodies[r.id] || "") + "\n" + text;
+            if (state.q) render();
+          })
+          .catch(function () {
+            /* a note that cannot be read is still found by its title and summary */
+          });
+      });
+    });
+  }
+  function terms() {
+    return state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function headText(r) {
+    return [r.ticker, r.title_zh, r.title_en, r.summary_zh, r.summary_en, r.model || "", r.date].join("\n").toLowerCase();
+  }
+  function matches(r) {
+    var list = terms();
+    if (!list.length) return true;
+    var hay = headText(r) + "\n" + (bodies[r.id] || "").toLowerCase();
+    return list.every(function (term) {
+      return hay.indexOf(term) >= 0;
+    });
+  }
+  // A short excerpt around the first term that is found only in the text of the note.
+  function excerpt(r) {
+    var list = terms();
+    var body = bodies[r.id];
+    if (!list.length || !body) return null;
+    var head = headText(r);
+    var lower = body.toLowerCase();
+    for (var i = 0; i < list.length; i++) {
+      if (head.indexOf(list[i]) >= 0) continue;
+      var at = lower.indexOf(list[i]);
+      if (at < 0) continue;
+      var from = Math.max(0, at - 40);
+      var to = Math.min(body.length, at + list[i].length + 60);
+      return (from > 0 ? "…" : "") + body.slice(from, to).replace(/[#*|`>\[\]]/g, " ").replace(/\s+/g, " ").trim() + (to < body.length ? "…" : "");
+    }
+    return null;
+  }
+
   // ---- lists ----
   function byFilter(list, useModel) {
     return list.filter(function (r) {
-      return (state.ticker === "all" || r.ticker === state.ticker) && (!useModel || state.model === "all" || r.model === state.model);
+      return (state.ticker === "all" || r.ticker === state.ticker) && (!useModel || state.model === "all" || r.model === state.model) && matches(r);
     });
   }
 
@@ -176,6 +257,13 @@
     top.appendChild(el("span", "pill " + (r.status === "published" ? "reviewed" : r.status), statusLabel(r.status)));
     node.appendChild(top);
     node.appendChild(el("p", "note-summary", zh() ? r.summary_zh : r.summary_en));
+    var found = excerpt(r);
+    if (found) {
+      var hit = el("p", "note-hit");
+      hit.appendChild(el("span", "", t("In the text: ", "正文中：")));
+      hit.appendChild(document.createTextNode(found));
+      node.appendChild(hit);
+    }
     if (r.source !== "equity") {
       var metrics = el("dl", "metrics");
       metrics.appendChild(metric(t("Model", "模型"), r.model));
@@ -490,6 +578,7 @@
     })
     .then(function (data) {
       state.reports = data.reports || [];
+      if (state.q) loadBodies();
       render();
       openPending();
     })
@@ -508,6 +597,7 @@
         .sort(function (a, b) {
           return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
         });
+      if (state.q) loadBodies();
       render();
       openPending();
     })

@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=20261129g" />
+    <link rel="stylesheet" href="assets/site.css?v=20261129h" />
   </head>
   <body>
     <a class="skip" href="#reports"><span lang="en">Skip to reports</span><span lang="zh">跳到报告</span></a>
@@ -49,6 +49,9 @@
             <span lang="en">Two kinds of research in one place: short qualitative notes drafted by AI research agents, and longer earnings and sector reports. Each figure points to where it came from. Research only: nothing here places or suggests an order.</span>
             <span lang="zh">两类研究放在一处：由 AI 研究代理起草的定性短笔记，以及篇幅更长的财报与行业报告。每个数字都指向它的来源。这里只做研究，不下单，也不给出下单建议。</span>
           </p>
+          <form class="search" id="search-form" role="search">
+            <input type="search" id="search" name="q" maxlength="80" autocomplete="off" spellcheck="false" />
+          </form>
           <div class="stats" id="stats" aria-live="polite"></div>
         </div>
       </section>
@@ -180,6 +183,6 @@
       </div>
     </footer>
 
-    <script src="assets/app.js?v=20261129g"></script>
+    <script src="assets/app.js?v=20261129h"></script>
   </body>
 </html>
