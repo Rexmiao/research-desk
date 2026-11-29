@@ -331,7 +331,7 @@
     var list = box.querySelector(".picker-list");
     list.replaceChildren.apply(
       list,
-      found.slice(0, PICKER_ROWS).map(function (it) {
+      found.map(function (it) {
         var li = el("li");
         var b = el("button", "picker-item");
         b.type = "button";
@@ -348,10 +348,11 @@
       }),
     );
     var more = box.querySelector(".picker-more");
-    var rest = found.length - Math.min(found.length, PICKER_ROWS);
+    // The whole list is there to scroll through; the line below says how many it holds.
+    list.classList.toggle("scrolls", found.length > PICKER_ROWS);
     if (!found.length) more.textContent = t("No ticker or sector matches “" + q + "”.", "没有匹配“" + q + "”的标的或行业。");
-    else if (rest > 0) more.textContent = t(rest + " more. Type to narrow the list.", "还有 " + rest + " 个，继续输入可缩小范围。");
-    else more.textContent = q ? "" : t(all.length + " in total, most notes first.", "共 " + all.length + " 个，按笔记数排序。");
+    else if (q) more.textContent = t(found.length + " of " + all.length + " match.", "匹配 " + found.length + " / " + all.length + " 个。");
+    else more.textContent = t(all.length + " in total, most notes first." + (found.length > PICKER_ROWS ? " Scroll for more." : ""), "共 " + all.length + " 个，按笔记数排序。" + (found.length > PICKER_ROWS ? "可向下滚动。" : ""));
   }
 
   function uniq(list, key) {

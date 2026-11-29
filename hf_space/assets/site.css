@@ -478,6 +478,19 @@ section {
   gap: 0.25rem;
 }
 
+/* About eight rows show; the rest of the list scrolls inside the box. */
+.picker-list {
+  max-height: 16.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.picker-list.scrolls {
+  padding-right: 0.3rem;
+  border-bottom: 1px solid var(--divider);
+}
+
 .picker-item {
   width: 100%;
   display: flex;
