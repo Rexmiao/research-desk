@@ -77,6 +77,14 @@
       var next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
       store("local", "lq-lang", next);
       setLang(next);
+      // Keep the address in step, so a copied link opens in the language being read.
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set("lang", next);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (e) {
+        /* the address is a convenience */
+      }
     });
     document.getElementById("theme-btn").addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
