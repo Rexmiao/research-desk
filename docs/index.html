@@ -1,0 +1,155 @@
+﻿<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research Desk · Lévy Quant</title>
+    <meta
+      name="description"
+      content="Qualitative research notes from Lévy Quant: company, sector and macro reports written by AI research agents, every figure cited to its source, reviewed before publication."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/site.css?v=20261129b" />
+  </head>
+  <body>
+    <a class="skip" href="#reports"><span lang="en">Skip to reports</span><span lang="zh">跳到报告</span></a>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="https://levyquant.ai/">Lévy Quant</a>
+        <span class="brand-sub"><span lang="en">Research Desk</span><span lang="zh">研究台</span></span>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#reports"><span lang="en">Reports</span><span lang="zh">报告</span></a>
+          <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么生成</span></a>
+          <a href="#limits"><span lang="en">Limits</span><span lang="zh">限制</span></a>
+        </nav>
+        <div class="controls">
+          <button type="button" id="lang-btn" lang="zh">中文</button>
+          <button type="button" id="theme-btn"><span lang="en">Light</span><span lang="zh">浅色</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow"><span lang="en">Qualitative Research</span><span lang="zh">定性研究</span></p>
+          <h1>
+            <span lang="en">Research Notes With Every Figure Cited</span>
+            <span lang="zh">每个数字都带出处的研究笔记</span>
+          </h1>
+          <p class="lede">
+            <span lang="en">Company, sector and macro notes drafted by AI research agents. Each figure points to the data it came from, and each note names the model that wrote it. Research only: nothing here places or suggests an order.</span>
+            <span lang="zh">由 AI 研究代理起草的公司、行业和宏观笔记。每个数字都指向它的数据来源，每篇都标明是哪个模型写的。这里只做研究，不下单，也不给出下单建议。</span>
+          </p>
+          <div class="stats" id="stats" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="reports">
+        <div class="wrap layout">
+          <aside class="side" id="how">
+            <div class="panel">
+              <p class="label"><span lang="en">How a Note Is Made</span><span lang="zh">一篇笔记是怎么来的</span></p>
+              <ol class="steps">
+                <li>
+                  <b><span lang="en">A Question</span><span lang="zh">一个问题</span></b>
+                  <span lang="en">Typed on our own computer, such as a company snapshot or an earnings review.</span>
+                  <span lang="zh">在我们自己的电脑上提出，例如公司速览或财报回顾。</span>
+                </li>
+                <li>
+                  <b><span lang="en">Data Tools</span><span lang="zh">数据工具</span></b>
+                  <span lang="en">The agent reads quotes, statements, estimates and news, then computes returns and risk from them.</span>
+                  <span lang="zh">研究代理读取报价、财报、预期和新闻，再用这些数据计算收益和风险。</span>
+                </li>
+                <li>
+                  <b><span lang="en">A Model Writes</span><span lang="zh">模型写作</span></b>
+                  <span lang="en">The answer is written by the model named on the card, with a numbered source after each figure.</span>
+                  <span lang="zh">由卡片上标明的模型写出回答，每个数字后面有编号出处。</span>
+                </li>
+                <li>
+                  <b><span lang="en">A Person Checks</span><span lang="zh">人工复核</span></b>
+                  <span lang="en">A note is marked Reviewed only after it is checked against its sources and approved.</span>
+                  <span lang="zh">对照出处核对并获得同意之后，笔记才会标为“已复核”。</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="panel">
+              <p class="label"><span lang="en">Filter</span><span lang="zh">筛选</span></p>
+              <div class="filters" id="filters"></div>
+            </div>
+
+            <div class="panel" id="limits">
+              <p class="label"><span lang="en">Limits</span><span lang="zh">限制</span></p>
+              <ul class="plain">
+                <li>
+                  <span lang="en">Models make mistakes, especially on dates and news details. Check the source before relying on a figure.</span>
+                  <span lang="zh">模型会出错，日期和新闻细节尤其容易错。使用某个数字前请先核对出处。</span>
+                </li>
+                <li>
+                  <span lang="en">Notes marked Sample have not been reviewed.</span>
+                  <span lang="zh">标为“样稿”的笔记没有经过复核。</span>
+                </li>
+                <li>
+                  <span lang="en">Questions are asked offline. This page cannot run a query or reach a broker.</span>
+                  <span lang="zh">提问在线下进行。这个页面不能发起查询，也不连接任何券商。</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="main-col">
+            <div class="list-head">
+              <h2><span lang="en">Latest Notes</span><span lang="zh">最新笔记</span></h2>
+              <p class="count" id="count"></p>
+            </div>
+            <div id="cards" class="cards"></div>
+            <p id="empty" class="empty" hidden>
+              <span lang="en">No notes match this filter.</span><span lang="zh">没有符合筛选条件的笔记。</span>
+            </p>
+            <p id="load-error" class="empty" hidden>
+              <span lang="en">The notes could not be loaded.</span><span lang="zh">笔记加载失败。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="reader-bar">
+        <div>
+          <p class="meta" id="reader-meta"></p>
+          <h2 id="reader-title"></h2>
+        </div>
+        <button type="button" id="reader-close"><span lang="en">Close</span><span lang="zh">关闭</span></button>
+      </div>
+      <p class="banner" id="reader-banner" hidden>
+        <span lang="en">Unreviewed sample: this text is the model's output as written and has not been checked against its sources.</span>
+        <span lang="zh">未复核样稿：以下是模型的原始输出，没有对照出处核对过。</span>
+      </p>
+      <article id="reader-body" class="prose"></article>
+    </dialog>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <span lang="en">For research and education only. Not investment advice. Nothing on this page is a recommendation to buy or sell any security.</span>
+          <span lang="zh">仅供研究与教育，非投资建议。本页任何内容都不构成买卖任何证券的建议。</span>
+        </p>
+        <p>
+          <span lang="en">Drafted with the open-source TradingAgents research tool. Market data and news come from third-party providers named in each note's sources.</span>
+          <span lang="zh">使用开源研究工具 TradingAgents 起草。行情和新闻来自各篇出处中列明的第三方数据提供方。</span>
+        </p>
+        <p><a href="https://levyquant.ai/">levyquant.ai</a></p>
+      </div>
+    </footer>
+
+    <script src="assets/app.js?v=20261129b"></script>
+  </body>
+</html>
