@@ -26,7 +26,22 @@
   // Notes that open in the reader by link only (?note=<id>) and are not in either list, such as a worked
   // example for the stock-signal skill page. Empty until the author approves a specific run for publication.
   // Shape: { id, source: "skill", ticker, kind, date, title_en, title_zh, status: "model", model, path, path_en }.
-  var EXTRAS = [];
+  var EXTRAS = [
+    // Approved for publication by the author on 2026-11-29 as an unverified model opinion.
+    {
+      id: "stock-signal-nvda-2026-11-29",
+      source: "skill",
+      ticker: "NVDA",
+      kind: "snapshot",
+      date: "2026-11-29",
+      title_en: "NVDA: Model Panel View Versus SPY (stock-signal Example)",
+      title_zh: "NVDA：相对 SPY 的模型小组观点（stock-signal 示例）",
+      status: "model",
+      model: "claude-opus-5-5",
+      path: "stock-signal/examples/2026-11-29_NVDA_view.md",
+      path_en: "stock-signal/examples/2026-11-29_NVDA_view.en.md",
+    },
+  ];
 
   // ---- language and theme (same keys as levyquant.ai) ----
   function store(kind, key, value) {

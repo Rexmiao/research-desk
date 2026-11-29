@@ -15,8 +15,8 @@
       rel="stylesheet"
     />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=20261129s" />
-    <link rel="stylesheet" href="../assets/tool.css?v=20261129s" />
+    <link rel="stylesheet" href="../assets/site.css?v=20261129t" />
+    <link rel="stylesheet" href="../assets/tool.css?v=20261129t" />
   </head>
   <body class="tool">
     <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
@@ -27,7 +27,7 @@
         <a class="brand-sub" href="../"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a>
         <nav class="nav-links" aria-label="Sections">
           <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么运作</span></a>
-          <a href="#example"><span lang="en">Output</span><span lang="zh">输出</span></a>
+          <a href="#example"><span lang="en">Example</span><span lang="zh">示例</span></a>
           <a href="#install"><span lang="en">Install</span><span lang="zh">安装</span></a>
           <a href="#cost"><span lang="en">Cost</span><span lang="zh">成本</span></a>
           <a href="#limits"><span lang="en">Limits</span><span lang="zh">局限</span></a>
@@ -57,7 +57,7 @@
           </p>
           <div class="actions">
             <a class="btn" href="stock-signal.zip" download><span lang="en">Download the Skill (.zip)</span><span lang="zh">下载技能（.zip）</span></a>
-            <a class="btn alt" href="#example"><span lang="en">See the Output Format</span><span lang="zh">看输出格式</span></a>
+            <a class="btn alt" href="#example"><span lang="en">See an Example</span><span lang="zh">看示例</span></a>
           </div>
           <p class="small" style="margin: 0.9rem 0 0">
             <span lang="en">This page only describes the skill. It runs on your own computer or Claude account; nothing on this site runs a model or takes a ticker.</span>
@@ -100,11 +100,11 @@
 
       <section id="example">
         <div class="wrap">
-          <h2><span lang="en">What the Output Looks Like</span><span lang="zh">输出是什么样</span></h2>
-          <!-- EXAMPLE_START: format only. A real run is shown here only after the author approves that run for publication. -->
+          <h2><span lang="en">Example: NVDA, 20 Trading Days From 2026-11-27</span><span lang="zh">示例：NVDA，2026-11-27 起 20 个交易日</span></h2>
+          <!-- EXAMPLE_START: one real run of the skill. Publishing it needs the author's consent for this run. -->
           <p class="callout result">
-            <span lang="en"><b>Panel: one of five fixed labels versus SPY</b> (Leaning bullish, Neutral, Leaning bearish, Split, Insufficient), followed by the vote counts, the reference closes of the stock and SPY with their date and source, the date after which the call can be settled, and the model used.</span>
-            <span lang="zh"><b>小组结论：相对 SPY 的五种固定结论之一</b>（偏多、中性、偏空、分歧、有效票不足），后面是各项票数、股票和 SPY 的参考收盘价及其日期和来源、可以结算的日期，以及所用的模型。</span>
+            <span lang="en"><b>Panel: Neutral versus SPY.</b> 1 bullish / 1 neutral / 2 bearish / 0 abstained. Reference closes on 2026-11-27: NVDA $150.49, SPY $728.32 (Yahoo Finance). Settles after 2026-12-25. Four separate analyst agents, each saw only the fact sheet. This is an unverified model opinion: it has not been through this site's review.</span>
+            <span lang="zh"><b>小组结论：相对 SPY 中性。</b>偏多 1／中性 1／偏空 2／弃权 0。2026-11-27 参考收盘价：NVDA $150.49，SPY $728.32（Yahoo Finance）。2026-12-25 之后结算。四位分析师分别独立运行，每位只看到事实表。这是未经验证的模型观点，没有经过本站的复核流程。</span>
           </p>
           <div class="table-scroll">
             <table class="data-table">
@@ -112,36 +112,51 @@
                 <tr>
                   <th><span lang="en">Analyst</span><span lang="zh">分析师</span></th>
                   <th class="nowrap"><span lang="en">View vs SPY</span><span lang="zh">相对 SPY</span></th>
-                  <th><span lang="en">What the Row Holds</span><span lang="zh">这一行写什么</span></th>
+                  <th><span lang="en">Strongest Points (Abridged)</span><span lang="zh">主要理由（节选）</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="nowrap"><span lang="en">Fundamentals</span><span lang="zh">基本面</span></td>
-                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
-                  <td class="small"><span lang="en">Latest results against consensus, guidance, margins and balance-sheet trends, each figure with its source number, and what would change the view.</span><span lang="zh">最新业绩与一致预期的对比、指引、利润率和资产负债表趋势，每个数字带出处编号，以及什么情况会改变观点。</span></td>
+                  <td class="view"><span lang="en">Neutral</span><span lang="zh">中性</span></td>
+                  <td>
+                    <span lang="en">Q3 FY27 revenue $115.8B (+103% y/y) beat consensus, but the $130B Q4 guide includes a 14th week and gross margin is guided down to 71–72%; inventory, receivables days and commitments are rising; no results date inside the horizon.</span>
+                    <span lang="zh">Q3 FY27 营收 1,158 亿美元（同比 +103%）超出一致预期，但 1,300 亿美元的 Q4 指引含第 14 周，毛利率指引降到 71–72%；存货、应收账款天数和承诺都在上升；期限内没有财报日。</span>
+                  </td>
                 </tr>
                 <tr>
                   <td class="nowrap"><span lang="en">Valuation</span><span lang="zh">估值</span></td>
-                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
-                  <td class="small"><span lang="en">Earnings multiples against growth and the stock's own history, with the calculation shown.</span><span lang="zh">市盈率等倍数与增速、自身历史的对比，并写出计算过程。</span></td>
+                  <td class="view bull"><span lang="en">Bullish</span><span lang="zh">偏多</span></td>
+                  <td>
+                    <span lang="en">About 16× trailing GAAP earnings and 14× annualized Q3 EPS while revenue doubled; the 38% drop from the high looks like a governance and legal discount. Only a weak tilt given 127% volatility.</span>
+                    <span lang="zh">过去四季 GAAP 市盈率约 16 倍、按 Q3 年化约 14 倍，而营收翻倍；距高点 38% 的回撤看起来主要是治理与法律风险折价。但 127% 的波动率下只是弱倾向。</span>
+                  </td>
                 </tr>
                 <tr>
                   <td class="nowrap"><span lang="en">Momentum</span><span lang="zh">动量</span></td>
-                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
-                  <td class="small"><span lang="en">Returns versus SPY over 1, 3 and 12 months, distance from the 52-week high, and realized volatility.</span><span lang="zh">1、3、12 个月相对 SPY 的收益、距 52 周高点的距离，以及已实现波动率。</span></td>
+                  <td class="view bear"><span lang="en">Bearish</span><span lang="zh">偏空</span></td>
+                  <td>
+                    <span lang="en">Trailed SPY by 24–26 points over 1, 3 and 12 months; 38% below its 52-week high versus 7% for SPY; the rebound to $165 faded to about $150 within days.</span>
+                    <span lang="zh">1、3、12 个月均落后 SPY 24–26 个百分点；距 52 周高点 38%，SPY 仅 7%；反弹到 165 美元后几天内回落到约 150 美元。</span>
+                  </td>
                 </tr>
                 <tr>
                   <td class="nowrap"><span lang="en">Risk &amp; Catalysts</span><span lang="zh">风险与催化剂</span></td>
-                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
-                  <td class="small"><span lang="en">Dated events inside the horizon, open legal or regulatory matters, and which of them is unverified.</span><span lang="zh">期限内有日期的事件、未了结的法律或监管事项，以及其中哪些尚未核实。</span></td>
+                  <td class="view bear"><span lang="en">Bearish</span><span lang="zh">偏空</span></td>
+                  <td>
+                    <span lang="en">The board committee investigation of the reinstated CEO “will proceed to conclusion” with no findings yet; government inquiries continue; reported House questioning on Dec 1–2; rising export-control risk.</span>
+                    <span lang="zh">对复职 CEO 的董事会委员会调查将“进行到结束”，尚无结论；政府调查仍在进行；有报道称 12 月 1–2 日众议院问询；出口管制风险上升。</span>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="small">
-            <span lang="en">The full note then has: where the analysts agree and disagree, key dates inside the horizon, gaps in the data, a numbered source table (company filings, press releases, market data, news), and a notice that it is an unverified model opinion. No real run is shown here yet; this section describes the format only.</span>
-            <span lang="zh">完整研报接着还有：分析师的共识与分歧、期限内的关键日期、资料缺口、编号的来源表（公司公告、新闻稿、行情数据、新闻），以及“这是未经验证的模型观点”的声明。这里暂时没有展示真实运行的结果，本节只说明格式。</span>
+            <span lang="en">Every figure in the full note is numbered to a source (SEC filings, the company's press releases, market data). The run also caught a common trap: news on 2026-11-17 said the CEO would not be reinstated, but the company's 8-K filed on 2026-11-23 says he was. The skill tells the fact gatherer that filings outrank news.</span>
+            <span lang="zh">完整研报里每个数字都编号对应出处（SEC 公告、公司新闻稿、行情数据）。这次运行还避开了一个常见陷阱：2026-11-17 的新闻说 CEO 不会复职，但公司 2026-11-23 提交的 8-K 写明已复职。技能要求整理资料时以公司公告为准。</span>
+          </p>
+          <p>
+            <a href="../index.html?note=stock-signal-nvda-2026-11-29"><span lang="en">Read the full note</span><span lang="zh">阅读完整研报</span></a>
           </p>
           <!-- EXAMPLE_END -->
         </div>
