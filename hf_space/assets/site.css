@@ -343,6 +343,39 @@ section {
   margin-bottom: 0.9rem;
 }
 
+.list-head.second {
+  margin-top: 2.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--divider);
+}
+
+.list-intro {
+  margin: -0.4rem 0 1rem;
+  color: var(--text-light);
+  font-size: 0.92rem;
+  max-width: 46em;
+}
+
+.reader-links {
+  margin: 0;
+  padding: 0.5rem 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--divider);
+  overflow-wrap: anywhere;
+}
+
+.prose blockquote {
+  margin: 0.7rem 0;
+  padding: 0.1rem 0.9rem;
+  border-left: 3px solid var(--divider);
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
 .count {
   margin: 0;
   font-family: var(--mono);

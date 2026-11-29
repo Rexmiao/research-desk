@@ -1,9 +1,15 @@
-// Research Desk: lists the notes in data/reports.json and shows one in a reader.
-// Static page: it reads files that were published with it and calls no model, data or broker service.
+// Research Desk: lists the qualitative notes in data/reports.json and the earnings and sector reports in the
+// Equity Research repository's public index, and shows one in a reader (?note=<id> opens it directly).
+// Static page: it reads published files and calls no model, data or broker service.
 (function () {
   "use strict";
   var root = document.documentElement;
-  var state = { reports: [], ticker: "all", model: "all" };
+  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", pendingNote: null };
+
+  // The Equity Research index and its reports are read from this one public repository only.
+  var EQ_INDEX = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/docs/research/index.json";
+  var EQ_BLOB = "https://github.com/Rexmiao/equity-research/blob/main/";
+  var EQ_RAW = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/";
 
   // ---- language and theme (same keys as levyquant.ai) ----
   function store(kind, key, value) {
@@ -28,7 +34,10 @@
   }
 
   function initControls() {
-    var q = new URLSearchParams(window.location.search).get("lang");
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get("lang");
+    var note = params.get("note");
+    if (note && /^[a-z0-9][a-z0-9-]{0,80}$/.test(note)) state.pendingNote = note;
     var lang = q === "zh" || q === "en" ? q : store("local", "lq-lang") || "en";
     setLang(lang === "zh" ? "zh" : "en");
     if (store("session", "lq-theme") === "light") root.setAttribute("data-theme", "light");
@@ -71,10 +80,10 @@
     var pair = KINDS[k] || [k, k];
     return zh() ? pair[1] : pair[0];
   }
-
   function statusLabel(s) {
     if (s === "reviewed") return t("Reviewed", "已复核");
     if (s === "checked") return t("Checked, Awaiting Approval", "已核对，待确认");
+    if (s === "published") return t("Published", "已发布");
     return t("Sample", "样稿");
   }
   var BANNERS = {
@@ -82,10 +91,36 @@
     checked: ["Checked against sources, awaiting the author's approval. See the checking scope at the end of the note.", "已对照出处核对，等待作者确认。核对范围见文末。"],
   };
 
-  // ---- list ----
-  function visible() {
-    return state.reports.filter(function (r) {
-      return (state.ticker === "all" || r.ticker === state.ticker) && (state.model === "all" || r.model === state.model);
+  // ---- Equity Research entries ----
+  // An entry is used only when it is published and its file is a Markdown file in the Equity Research repository.
+  function equityEntry(e) {
+    if (!e || e.status !== "published" || typeof e.url !== "string" || e.url.indexOf(EQ_BLOB) !== 0) return null;
+    var path = e.url.slice(EQ_BLOB.length);
+    if (!/^[A-Za-z0-9._\/-]+\.md$/.test(path) || path.indexOf("..") >= 0) return null;
+    if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(e.id))) return null;
+    var cov = /^coverage\/([A-Z0-9.]{1,8})\//.exec(path);
+    var sec = /^sectors\/([a-z0-9-]{1,24})\//.exec(path);
+    return {
+      id: e.id,
+      source: "equity",
+      ticker: cov ? cov[1] : sec ? sec[1].toUpperCase() : "—",
+      kind: cov ? "earnings" : "sector",
+      date: String(e.date || ""),
+      title_zh: String(e.title_zh || e.title_en || e.id),
+      title_en: String(e.title_en || e.title_zh || e.id),
+      summary_zh: String(e.summary_zh || ""),
+      summary_en: String(e.summary_en || ""),
+      status: "published",
+      language: "zh",
+      path: EQ_RAW + path,
+      github: e.url,
+    };
+  }
+
+  // ---- lists ----
+  function byFilter(list, useModel) {
+    return list.filter(function (r) {
+      return (state.ticker === "all" || r.ticker === state.ticker) && (!useModel || state.model === "all" || r.model === state.model);
     });
   }
 
@@ -105,10 +140,10 @@
     return group;
   }
 
-  function uniq(key) {
+  function uniq(list, key) {
     var out = [];
-    state.reports.forEach(function (r) {
-      if (out.indexOf(r[key]) < 0) out.push(r[key]);
+    list.forEach(function (r) {
+      if (r[key] && out.indexOf(r[key]) < 0) out.push(r[key]);
     });
     return out.sort();
   }
@@ -128,17 +163,19 @@
     head.appendChild(el("h3", "", zh() ? r.title_zh : r.title_en));
     head.appendChild(el("p", "meta", r.date + " · " + kindLabel(r.kind) + " · " + (r.language === "zh" ? t("Chinese text", "中文正文") : t("English text", "英文正文"))));
     top.appendChild(head);
-    top.appendChild(el("span", "pill " + r.status, statusLabel(r.status)));
+    top.appendChild(el("span", "pill " + (r.status === "published" ? "reviewed" : r.status), statusLabel(r.status)));
     node.appendChild(top);
     node.appendChild(el("p", "note-summary", zh() ? r.summary_zh : r.summary_en));
-    var metrics = el("dl", "metrics");
-    metrics.appendChild(metric(t("Model", "模型"), r.model));
-    metrics.appendChild(metric(t("Data", "数据"), r.data));
-    metrics.appendChild(metric(t("Sources", "出处"), String(r.sources)));
-    metrics.appendChild(metric(t("Run", "运行"), r.seconds + "s · " + compact(r.tokens_in) + " in"));
-    node.appendChild(metrics);
+    if (r.source !== "equity") {
+      var metrics = el("dl", "metrics");
+      metrics.appendChild(metric(t("Model", "模型"), r.model));
+      metrics.appendChild(metric(t("Data", "数据"), r.data));
+      metrics.appendChild(metric(t("Sources", "出处"), String(r.sources)));
+      metrics.appendChild(metric(t("Run", "运行"), r.seconds + "s · " + compact(r.tokens_in) + " in"));
+      node.appendChild(metrics);
+    }
     var actions = el("div", "note-actions");
-    var open = el("button", "", t("Read Note", "阅读全文"));
+    var open = el("button", "", r.source === "equity" ? t("Read Report", "阅读报告") : t("Read Note", "阅读全文"));
     open.type = "button";
     open.addEventListener("click", function () {
       openReader(r);
@@ -151,25 +188,41 @@
   function render() {
     var cards = document.getElementById("cards");
     if (!cards) return;
-    var list = visible();
+    var list = byFilter(state.reports, true);
     cards.replaceChildren.apply(cards, list.map(card));
     document.getElementById("empty").hidden = list.length > 0 || state.reports.length === 0;
     document.getElementById("count").textContent = state.reports.length
       ? t(list.length + " of " + state.reports.length + " notes", "显示 " + list.length + " / " + state.reports.length + " 篇")
       : "";
 
+    // A model filter applies to the qualitative notes only, so it hides the reports, which name no model.
+    var eqList = state.model === "all" ? byFilter(state.equity, false) : [];
+    var eqCards = document.getElementById("eq-cards");
+    eqCards.replaceChildren.apply(eqCards, eqList.map(card));
+    document.getElementById("eq-error").hidden = !state.equityFailed;
+    document.getElementById("eq-empty").hidden = state.equityFailed || eqList.length > 0 || state.equity.length === 0;
+    document.getElementById("eq-count").textContent = state.equity.length
+      ? t(eqList.length + " of " + state.equity.length + " reports", "显示 " + eqList.length + " / " + state.equity.length + " 份")
+      : "";
+
     var filters = document.getElementById("filters");
-    filters.replaceChildren(chipGroup(t("Ticker", "标的"), "ticker", uniq("ticker")), chipGroup(t("Model", "模型"), "model", uniq("model")));
+    filters.replaceChildren(
+      chipGroup(t("Ticker", "标的"), "ticker", uniq(state.reports.concat(state.equity), "ticker")),
+      chipGroup(t("Model", "模型"), "model", uniq(state.reports, "model")),
+    );
 
     var stats = document.getElementById("stats");
-    var reviewed = state.reports.filter(function (r) {
-      return r.status === "reviewed";
-    }).length;
+    var dates = state.reports
+      .concat(state.equity)
+      .map(function (r) {
+        return r.date;
+      })
+      .sort();
     var items = [
-      [String(state.reports.length), t("Notes", "笔记")],
-      [String(reviewed), t("Reviewed", "已复核")],
-      [String(uniq("model").length), t("Models", "模型")],
-      [state.built || "–", t("Last Updated", "最近更新")],
+      [String(state.reports.length), t("Qualitative Notes", "定性笔记")],
+      [String(state.equity.length), t("Earnings & Sector Reports", "财报与行业报告")],
+      [String(uniq(state.reports.concat(state.equity), "ticker").length), t("Tickers & Sectors", "标的与行业")],
+      [dates.length ? dates[dates.length - 1] : "–", t("Latest", "最新日期")],
     ];
     stats.replaceChildren.apply(
       stats,
@@ -182,20 +235,38 @@
     );
   }
 
-  // ---- reader: a small Markdown renderer (headings, lists, tables, rules, bold, citations) ----
+  // ---- reader: a small Markdown renderer (headings, lists, tables, quotes, rules, bold, links, citations) ----
   function inline(text, prefix) {
     var s = esc(text);
+    // [text](https://...) links first, so the citation rule below does not touch them.
+    var links = [];
+    s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, function (m, label, url) {
+      links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>");
+      return "\u0000" + (links.length - 1) + "\u0000";
+    });
+    // <https://...> autolinks (escaped by now).
+    s = s.replace(/&lt;(https:\/\/[^\s&]+)&gt;/g, function (m, url) {
+      links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>");
+      return "\u0000" + (links.length - 1) + "\u0000";
+    });
+    // Bare https addresses, as in a source table.
+    s = s.replace(/https:\/\/[^\s<>\u0000；，。）)]+/g, function (url) {
+      links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>");
+      return "\u0000" + (links.length - 1) + "\u0000";
+    });
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
     // [1] or [1, 2]: link each number to its source line.
     s = s.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, function (m, nums) {
-      var links = nums.split(/\s*,\s*/).map(function (n) {
+      var anchors = nums.split(/\s*,\s*/).map(function (n) {
         return '<a href="#' + prefix + "-src-" + n + '">' + n + "</a>";
       });
-      return '<span class="cite">[' + links.join(", ") + "]</span>";
+      return '<span class="cite">[' + anchors.join(", ") + "]</span>";
     });
-    return s;
+    return s.replace(/\u0000(\d+)\u0000/g, function (m, i) {
+      return links[+i];
+    });
   }
 
   function cells(line) {
@@ -221,9 +292,10 @@
     }
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
-      var h = /^(#{1,4})\s+(.*)$/.exec(line);
+      var h = /^(#{1,5})\s+(.*)$/.exec(line);
       var ul = /^\s*[-*]\s+(.*)$/.exec(line);
       var ol = /^\s*\d+\.\s+(.*)$/.exec(line);
+      var quote = /^\s*>\s?(.*)$/.exec(line);
       if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
         closeList();
         var head = cells(line);
@@ -256,7 +328,7 @@
         );
       } else if (h) {
         closeList();
-        var level = Math.min(h[1].length + 2, 4);
+        var level = Math.min(h[1].length + 2, 5);
         html.push("<h" + level + ">" + inline(h[2], prefix) + "</h" + level + ">");
       } else if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) {
         closeList();
@@ -269,6 +341,9 @@
           list = kind;
         }
         html.push("<li>" + inline((ul || ol)[1], prefix) + "</li>");
+      } else if (quote) {
+        closeList();
+        if (quote[1].trim()) html.push("<blockquote><p>" + inline(quote[1], prefix) + "</p></blockquote>");
       } else if (line.trim() === "") {
         closeList();
       } else {
@@ -295,17 +370,43 @@
     return html.join("\n");
   }
 
+  function setNoteInAddress(id) {
+    try {
+      var url = new URL(window.location.href);
+      if (id) url.searchParams.set("note", id);
+      else url.searchParams.delete("note");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      /* the address is a convenience; the reader works without it */
+    }
+  }
+
   function openReader(r) {
     var dialog = document.getElementById("reader");
     var body = document.getElementById("reader-body");
     document.getElementById("reader-title").textContent = zh() ? r.title_zh : r.title_en;
-    document.getElementById("reader-meta").textContent = r.ticker + " · " + r.date + " · " + r.model + " · " + t("data: ", "数据：") + r.data;
+    document.getElementById("reader-meta").textContent =
+      r.source === "equity"
+        ? r.ticker + " · " + r.date + " · " + kindLabel(r.kind) + " · Equity Research"
+        : r.ticker + " · " + r.date + " · " + r.model + " · " + t("data: ", "数据：") + r.data;
     var banner = document.getElementById("reader-banner");
-    banner.hidden = r.status === "reviewed";
+    banner.hidden = !BANNERS[r.status];
     if (BANNERS[r.status]) banner.textContent = zh() ? BANNERS[r.status][1] : BANNERS[r.status][0];
+    var links = document.getElementById("reader-links");
+    links.hidden = r.source !== "equity";
+    if (r.source === "equity") {
+      var a = el("a", "", t("Original on GitHub", "GitHub 原文"));
+      a.href = r.github;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      links.replaceChildren(a);
+    }
     body.textContent = t("Loading…", "加载中…");
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
+    if (!dialog.open) {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    setNoteInAddress(r.id);
     fetch(r.path)
       .then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
@@ -313,10 +414,10 @@
       })
       .then(function (md) {
         body.innerHTML = renderMarkdown(md, r.id);
-        body.scrollTop = 0;
+        dialog.scrollTop = 0;
       })
       .catch(function () {
-        body.textContent = t("This note could not be loaded.", "这篇笔记加载失败。");
+        body.textContent = t("This text could not be loaded.", "正文加载失败。");
       });
   }
 
@@ -324,6 +425,10 @@
     var dialog = document.getElementById("reader");
     document.getElementById("reader-close").addEventListener("click", function () {
       dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      // The event arrives late: leave the address alone if another note was opened meanwhile.
+      if (!dialog.open) setNoteInAddress(null);
     });
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) dialog.close();
@@ -338,6 +443,18 @@
     });
   }
 
+  // ?note=<id>: open that note once the list holding it has loaded.
+  function openPending() {
+    if (!state.pendingNote) return;
+    var hit = state.reports.concat(state.equity).filter(function (r) {
+      return r.id === state.pendingNote;
+    })[0];
+    if (hit) {
+      state.pendingNote = null;
+      openReader(hit);
+    }
+  }
+
   initControls();
   initReader();
   fetch("data/reports.json")
@@ -347,10 +464,29 @@
     })
     .then(function (data) {
       state.reports = data.reports || [];
-      state.built = data.built;
       render();
+      openPending();
     })
     .catch(function () {
       document.getElementById("load-error").hidden = false;
+    });
+  fetch(EQ_INDEX)
+    .then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json();
+    })
+    .then(function (data) {
+      state.equity = (data.entries || [])
+        .map(equityEntry)
+        .filter(Boolean)
+        .sort(function (a, b) {
+          return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+        });
+      render();
+      openPending();
+    })
+    .catch(function () {
+      state.equityFailed = true;
+      render();
     });
 })();
