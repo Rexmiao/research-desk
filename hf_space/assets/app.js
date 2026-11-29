@@ -4,12 +4,29 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", q: "", tq: "", pendingNote: null, current: null };
+  // section: which list shows. A link ending in #equity (used by other Lévy Quant pages) opens the reports.
+  var state = {
+    reports: [],
+    equity: [],
+    equityFailed: false,
+    section: window.location.hash === "#equity" ? "equity" : "all",
+    ticker: "all",
+    model: "all",
+    q: "",
+    tq: "",
+    pendingNote: null,
+    current: null,
+  };
 
   // The Equity Research index and its reports are read from this one public repository only.
   var EQ_INDEX = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/docs/research/index.json";
   var EQ_BLOB = "https://github.com/Rexmiao/equity-research/blob/main/";
   var EQ_RAW = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/";
+
+  // Notes that open in the reader by link only (?note=<id>) and are not in either list, such as a worked
+  // example for the stock-signal skill page. Empty until the author approves a specific run for publication.
+  // Shape: { id, source: "skill", ticker, kind, date, title_en, title_zh, status: "model", model, path, path_en }.
+  var EXTRAS = [];
 
   // ---- language and theme (same keys as levyquant.ai) ----
   function store(kind, key, value) {
@@ -137,6 +154,7 @@
   var BANNERS = {
     sample: ["Unreviewed sample: this text is the model's output as written and has not been checked against its sources.", "未复核样稿：以下是模型的原始输出，没有对照出处核对过。"],
     checked: ["Checked against sources, awaiting the author's approval. See the checking scope at the end of the note.", "已对照出处核对，等待作者确认。核对范围见文末。"],
+    model: ["Unverified model opinion: an example run of the stock-signal skill. It has not been through this site's review. Not investment advice.", "未经验证的模型观点：这是 stock-signal 技能的一次示例运行，没有经过本站的复核流程。不构成投资建议。"],
   };
 
   // ---- Equity Research entries ----
@@ -414,7 +432,7 @@
     cards.replaceChildren.apply(cards, list.map(card));
     document.getElementById("empty").hidden = list.length > 0 || state.reports.length === 0;
     document.getElementById("count").textContent = state.reports.length
-      ? t(list.length + " of " + state.reports.length + " notes", "显示 " + list.length + " / " + state.reports.length + " 篇")
+      ? t(list.length + " of " + state.reports.length + " briefs", "显示 " + list.length + " / " + state.reports.length + " 篇")
       : "";
 
     // A model filter applies to the qualitative notes only, so it hides the reports, which name no model.
@@ -427,6 +445,32 @@
       ? t(eqList.length + " of " + state.equity.length + " reports", "显示 " + eqList.length + " / " + state.equity.length + " 份")
       : "";
 
+    // Tabs over the two lists: all, the short briefs, or the longer reports. Counts follow the filters.
+    var tabs = document.getElementById("tabs");
+    var defs = [
+      ["all", t("All", "全部"), list.length + eqList.length],
+      ["notes", t("Research Briefs", "研究简报"), list.length],
+      ["equity", t("Earnings & Sector Reports", "财报与行业报告"), eqList.length],
+    ];
+    tabs.replaceChildren.apply(
+      tabs,
+      defs.map(function (d) {
+        var b = el("button", "tab");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(state.section === d[0]));
+        b.appendChild(el("span", "", d[1]));
+        b.appendChild(el("span", "tab-count", String(d[2])));
+        b.addEventListener("click", function () {
+          state.section = d[0];
+          render();
+        });
+        return b;
+      }),
+    );
+    document.getElementById("sec-notes").hidden = state.section === "equity";
+    document.getElementById("sec-equity").hidden = state.section === "notes";
+    document.getElementById("sec-equity").classList.toggle("alone", state.section === "equity");
+
     renderTickerPicker();
     document.getElementById("model-filter").replaceChildren(chipGroup(t("Model", "模型"), "model", uniq(state.reports, "model")));
 
@@ -438,15 +482,18 @@
       })
       .sort();
     var items = [
-      [String(state.reports.length), t("Qualitative Notes", "定性笔记")],
+      [String(state.reports.length), t("Research Briefs", "研究简报")],
       [String(state.equity.length), t("Earnings & Sector Reports", "财报与行业报告")],
+      ["1", t("Skill: stock-signal →", "技能：stock-signal →"), "stock-signal/"],
       [String(uniq(state.reports.concat(state.equity), "ticker").length), t("Tickers & Sectors", "标的与行业")],
       [dates.length ? dates[dates.length - 1] : "–", t("Latest", "最新日期")],
     ];
     stats.replaceChildren.apply(
       stats,
       items.map(function (it) {
-        var s = el("div", "stat");
+        // A tile with an address is a link (the skill page).
+        var s = el(it[2] ? "a" : "div", it[2] ? "stat stat-link" : "stat");
+        if (it[2]) s.href = it[2];
         s.appendChild(el("b", "", it[0]));
         s.appendChild(el("span", "", it[1]));
         return s;
@@ -607,7 +654,9 @@
     document.getElementById("reader-meta").textContent =
       r.source === "equity"
         ? r.ticker + " · " + r.date + " · " + kindLabel(r.kind) + " · Equity Research"
-        : r.ticker + " · " + r.date + " · " + r.model + " · " + t("data: ", "数据：") + r.data;
+        : r.source === "skill"
+          ? r.ticker + " · " + r.date + " · " + r.model + " · stock-signal"
+          : r.ticker + " · " + r.date + " · " + r.model + " · " + t("data: ", "数据：") + r.data;
     var banner = document.getElementById("reader-banner");
     banner.hidden = !BANNERS[r.status];
     if (BANNERS[r.status]) banner.textContent = zh() ? BANNERS[r.status][1] : BANNERS[r.status][0];
@@ -680,7 +729,7 @@
   // ?note=<id>: open that note once the list holding it has loaded.
   function openPending() {
     if (!state.pendingNote) return;
-    var hit = state.reports.concat(state.equity).filter(function (r) {
+    var hit = EXTRAS.concat(state.reports, state.equity).filter(function (r) {
       return r.id === state.pendingNote;
     })[0];
     if (hit) {

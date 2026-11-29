@@ -1,0 +1,236 @@
+/* Tool pages (stock-signal): loaded after site.css, which supplies the palette, navigation and footer. */
+.tool .wrap {
+  max-width: 980px;
+}
+
+.tool section {
+  padding: 2.2rem 0 0.4rem;
+}
+
+.tool section:last-of-type {
+  padding-bottom: 3rem;
+}
+
+.tool h2 {
+  margin: 0 0 0.9rem;
+}
+
+.tool p {
+  max-width: 50em;
+}
+
+.callout {
+  margin: 0 0 1.2rem;
+  padding: 0.75rem 1rem;
+  max-width: 50em;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-left: 3px solid var(--spark);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.callout.result {
+  border-left-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.btn.alt {
+  color: var(--accent);
+  background: transparent;
+}
+
+.btn.alt:hover {
+  color: var(--accent-hover);
+  background: transparent;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+
+.tool-grid .panel {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.tool-grid .panel b {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.step-no {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--spark);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--divider);
+}
+
+.data-table th {
+  background: var(--card);
+  font-weight: 600;
+}
+
+.data-table .num {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.data-table .nowrap {
+  white-space: nowrap;
+}
+
+.view {
+  font-family: var(--mono);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view.bull {
+  color: var(--accent);
+}
+
+.view.bear {
+  color: var(--spark);
+}
+
+.small {
+  font-size: 0.86rem;
+  color: var(--text-light);
+}
+
+.tool code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.tool .plain {
+  font-size: 0.95rem;
+  max-width: 50em;
+}
+
+/* Home page: entries to the skill — a banner in the hero, a nav link and a stat tile. */
+.skill-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 44em;
+  margin: 0 0 1.3rem;
+  padding: 0.8rem 1rem;
+  color: var(--text-light);
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.skill-banner:hover {
+  color: var(--text-light);
+  text-decoration: none;
+  background: var(--card-2);
+}
+
+.skill-tag {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.skill-text b {
+  display: block;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.skill-go {
+  margin-left: auto;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.nav-links a.nav-skill {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+a.stat-link {
+  border-color: var(--accent);
+}
+
+a.stat-link:hover {
+  text-decoration: none;
+  background: var(--card-2);
+}
+
+a.stat-link span {
+  color: var(--accent);
+}
+
+/* Entry card for a tool on the home page. */
+.tool-card {
+  display: block;
+  color: inherit;
+}
+
+.tool-card:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.tool-card .note-go {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}

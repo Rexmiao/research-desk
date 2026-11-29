@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>stock-signal Skill · Lévy Quant Research Desk</title>
+    <meta
+      name="description"
+      content="A Claude skill that runs four independent analyst perspectives on a stock versus SPY, tallies their votes with a fixed script, and logs every call so its hit rate can be measured. Research, not investment advice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=20261129r" />
+    <link rel="stylesheet" href="../assets/tool.css?v=20261129r" />
+  </head>
+  <body class="tool">
+    <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="https://levyquant.ai/" target="_blank" rel="noopener">Lévy Quant</a>
+        <a class="brand-sub" href="../"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么运作</span></a>
+          <a href="#example"><span lang="en">Output</span><span lang="zh">输出</span></a>
+          <a href="#install"><span lang="en">Install</span><span lang="zh">安装</span></a>
+          <a href="#cost"><span lang="en">Cost</span><span lang="zh">成本</span></a>
+          <a href="#limits"><span lang="en">Limits</span><span lang="zh">局限</span></a>
+        </nav>
+        <div class="controls">
+          <button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
+          <button type="button" id="theme-btn"><span lang="en">Light</span><span lang="zh">浅色</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow"><span lang="en">Claude Skill</span><span lang="zh">Claude 技能</span></p>
+          <h1>
+            <span lang="en">stock-signal: A Four-Analyst Model View on Any US Stock</span>
+            <span lang="zh">stock-signal：对任意美股给出四位分析师的模型观点</span>
+          </h1>
+          <p class="lede">
+            <span lang="en">Type a ticker. The skill gathers public data with sources, asks four independent analysts how the stock should do versus SPY, tallies their votes with a fixed script, writes a cited note in English and Chinese, and logs the call so its hit rate can be checked later.</span>
+            <span lang="zh">输入股票代码后，这个技能会从公开资料整理带出处的事实，请四位独立的分析师判断这只股票相对 SPY 的表现，用固定脚本计票，写出中英文带引用的研报，并把这次判断记进台账，日后可以核对命中率。</span>
+          </p>
+          <p class="callout">
+            <span lang="en"><b>Research, not investment advice.</b> The skill gives model opinions from public data. It never says “buy” or “sell”, gives no price targets or position sizes, and shows votes as counts, not probabilities. It has not been validated by a backtest; that is what the ledger is for.</span>
+            <span lang="zh"><b>这是研究工具，不是投资建议。</b>技能给出的是基于公开资料的模型观点：不说“买入”“卖出”，不给目标价和仓位，只显示票数，不显示概率。这个方法尚未经过回测验证，台账就是为了日后验证。</span>
+          </p>
+          <div class="actions">
+            <a class="btn" href="stock-signal.zip" download><span lang="en">Download the Skill (.zip)</span><span lang="zh">下载技能（.zip）</span></a>
+            <a class="btn alt" href="#example"><span lang="en">See the Output Format</span><span lang="zh">看输出格式</span></a>
+          </div>
+          <p class="small" style="margin: 0.9rem 0 0">
+            <span lang="en">This page only describes the skill. It runs on your own computer or Claude account; nothing on this site runs a model or takes a ticker.</span>
+            <span lang="zh">本页只介绍这个技能。技能在你自己的电脑或 Claude 账户里运行；本站不运行模型，也不接收股票代码。</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <h2><span lang="en">How It Works</span><span lang="zh">怎么运作</span></h2>
+          <div class="tool-grid">
+            <div class="panel">
+              <span class="step-no">01</span>
+              <b><span lang="en">Fact Sheet</span><span lang="zh">事实表</span></b>
+              <span lang="en">Latest results, guidance, filings since the last report, price action versus SPY, valuation and dated catalysts. Every figure is numbered to its source.</span>
+              <span lang="zh">最新财报与指引、上次财报后的公告、相对 SPY 的走势、估值和有日期的催化剂。每个数字都编号对应出处。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">02</span>
+              <b><span lang="en">Four Analysts</span><span lang="zh">四位分析师</span></b>
+              <span lang="en">Fundamentals, valuation, momentum, and risk &amp; catalysts. Each sees only the fact sheet and returns bullish, neutral, bearish or abstain versus SPY, with cited reasons.</span>
+              <span lang="zh">基本面、估值、动量、风险与催化剂。每位只看事实表，给出相对 SPY 偏多、中性、偏空或弃权，并附带引用的理由。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">03</span>
+              <b><span lang="en">Fixed Tally</span><span lang="zh">固定规则计票</span></b>
+              <span lang="en">A small script counts the votes and assigns Leaning bullish, Neutral, Leaning bearish, Split or Insufficient. The same views always give the same label.</span>
+              <span lang="zh">一个小脚本计票并给出偏多、中性、偏空、分歧或有效票不足。同样的观点永远得到同样的结论。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">04</span>
+              <b><span lang="en">Note and Ledger</span><span lang="zh">研报和台账</span></b>
+              <span lang="en">A cited note in English and/or Chinese, and a ledger line with reference closes. After the horizon, the settle step scores each call against SPY.</span>
+              <span lang="zh">写出中英文带引用的研报，并在台账记下参考收盘价。到期后用结算步骤逐笔对照 SPY 打分。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="example">
+        <div class="wrap">
+          <h2><span lang="en">What the Output Looks Like</span><span lang="zh">输出是什么样</span></h2>
+          <!-- EXAMPLE_START: format only. A real run is shown here only after the author approves that run for publication. -->
+          <p class="callout result">
+            <span lang="en"><b>Panel: one of five fixed labels versus SPY</b> (Leaning bullish, Neutral, Leaning bearish, Split, Insufficient), followed by the vote counts, the reference closes of the stock and SPY with their date and source, the date after which the call can be settled, and the model used.</span>
+            <span lang="zh"><b>小组结论：相对 SPY 的五种固定结论之一</b>（偏多、中性、偏空、分歧、有效票不足），后面是各项票数、股票和 SPY 的参考收盘价及其日期和来源、可以结算的日期，以及所用的模型。</span>
+          </p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><span lang="en">Analyst</span><span lang="zh">分析师</span></th>
+                  <th class="nowrap"><span lang="en">View vs SPY</span><span lang="zh">相对 SPY</span></th>
+                  <th><span lang="en">What the Row Holds</span><span lang="zh">这一行写什么</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nowrap"><span lang="en">Fundamentals</span><span lang="zh">基本面</span></td>
+                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
+                  <td class="small"><span lang="en">Latest results against consensus, guidance, margins and balance-sheet trends, each figure with its source number, and what would change the view.</span><span lang="zh">最新业绩与一致预期的对比、指引、利润率和资产负债表趋势，每个数字带出处编号，以及什么情况会改变观点。</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><span lang="en">Valuation</span><span lang="zh">估值</span></td>
+                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
+                  <td class="small"><span lang="en">Earnings multiples against growth and the stock's own history, with the calculation shown.</span><span lang="zh">市盈率等倍数与增速、自身历史的对比，并写出计算过程。</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><span lang="en">Momentum</span><span lang="zh">动量</span></td>
+                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
+                  <td class="small"><span lang="en">Returns versus SPY over 1, 3 and 12 months, distance from the 52-week high, and realized volatility.</span><span lang="zh">1、3、12 个月相对 SPY 的收益、距 52 周高点的距离，以及已实现波动率。</span></td>
+                </tr>
+                <tr>
+                  <td class="nowrap"><span lang="en">Risk &amp; Catalysts</span><span lang="zh">风险与催化剂</span></td>
+                  <td class="small"><span lang="en">Bullish, Neutral, Bearish or Abstain</span><span lang="zh">偏多、中性、偏空或弃权</span></td>
+                  <td class="small"><span lang="en">Dated events inside the horizon, open legal or regulatory matters, and which of them is unverified.</span><span lang="zh">期限内有日期的事件、未了结的法律或监管事项，以及其中哪些尚未核实。</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            <span lang="en">The full note then has: where the analysts agree and disagree, key dates inside the horizon, gaps in the data, a numbered source table (company filings, press releases, market data, news), and a notice that it is an unverified model opinion. No real run is shown here yet; this section describes the format only.</span>
+            <span lang="zh">完整研报接着还有：分析师的共识与分歧、期限内的关键日期、资料缺口、编号的来源表（公司公告、新闻稿、行情数据、新闻），以及“这是未经验证的模型观点”的声明。这里暂时没有展示真实运行的结果，本节只说明格式。</span>
+          </p>
+          <!-- EXAMPLE_END -->
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="wrap">
+          <h2><span lang="en">Install</span><span lang="zh">安装</span></h2>
+          <div class="tool-grid">
+            <div class="panel">
+              <b>Claude Code</b>
+              <span lang="en">Unzip into your skills folder so you have <code>~/.claude/skills/stock-signal/SKILL.md</code>, then start a new session and ask “stock-signal NVDA” or “is MU bullish or bearish for the next month?”.</span>
+              <span lang="zh">解压到技能目录，得到 <code>~/.claude/skills/stock-signal/SKILL.md</code>，然后新开一个会话，说“stock-signal NVDA”或“MU 下个月看多还是看空？”。</span>
+            </div>
+            <div class="panel">
+              <b><span lang="en">Claude Apps</span><span lang="zh">Claude 应用</span></b>
+              <span lang="en">Upload the .zip in your Claude skills settings. The note works anywhere; the ledger and scoring need code execution and files that persist between chats.</span>
+              <span lang="zh">在 Claude 的技能设置里上传这个压缩包。研报在任何环境都能生成；台账和打分需要能执行代码、文件能跨对话保留的环境。</span>
+            </div>
+            <div class="panel">
+              <b><span lang="en">Requirements</span><span lang="zh">需要什么</span></b>
+              <span lang="en">Python 3 for the two small scripts (standard library only). Web access for SEC filings and prices. A broker quote tool is used if you have one, but is not required.</span>
+              <span lang="zh">Python 3（两个小脚本，只用标准库）。能上网读取 SEC 公告和行情。如果装了券商行情工具会顺带使用，但不是必需。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cost">
+        <div class="wrap">
+          <h2><span lang="en">What It Costs</span><span lang="zh">成本</span></h2>
+          <p>
+            <span lang="en"><b>Inside Claude apps</b> (Claude Code, claude.ai): a run uses your plan allowance. There is no separate charge, but runs are heavy, so frequent use reaches plan limits sooner.</span>
+            <span lang="zh"><b>在 Claude 应用里运行</b>（Claude Code、claude.ai）：用的是你订阅的额度，不另外收费；但每次运行用量较大，用得多会更快碰到额度上限。</span>
+          </p>
+          <p>
+            <span lang="en"><b>As your own program calling a model API</b> (for example a website button or a nightly job): this needs a separate API key and is <b>billed per token</b>. A measured NVDA run took 39 model calls, about 3.15 million input tokens (mostly cached) and 48 thousand output tokens.</span>
+            <span lang="zh"><b>写成自己的程序调用模型 API</b>（例如网页按钮或每晚定时任务）：需要单独的 API 密钥，<b>按用量另外付费</b>。实测一次 NVDA 运行用了 39 次模型调用、约 315 万输入 token（大部分命中缓存）和 4.8 万输出 token。</span>
+          </p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><span lang="en">Model (Anthropic list price, 2026-11)</span><span lang="zh">模型（Anthropic 公布价，2026-11）</span></th>
+                  <th><span lang="en">Per ticker, with caching</span><span lang="zh">每只股票（有缓存）</span></th>
+                  <th><span lang="en">Without caching</span><span lang="zh">无缓存</span></th>
+                  <th><span lang="en">100 tickers/day × 30 days</span><span lang="zh">每天 100 只 × 30 天</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Claude Opus 5.5 ($4 / $20 per 1M)</td><td class="num">≈ $3.0</td><td class="num">≈ $13.6</td><td class="num">≈ $8,900</td></tr>
+                <tr><td>Claude Sonnet 5.5 ($2 / $10)</td><td class="num">≈ $1.5</td><td class="num">≈ $6.8</td><td class="num">≈ $4,500</td></tr>
+                <tr><td>Claude Haiku 5.5 ($0.10 / $0.50)</td><td class="num">≈ $0.10</td><td class="num">≈ $0.34</td><td class="num">≈ $270</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            <span lang="en">Estimates from one measured run; your runs will differ. Web search tools may be billed separately. The last column is a worst case with no reuse: computing each ticker once a day and sharing the saved result, or batch processing overnight (about half price), costs much less.</span>
+            <span lang="zh">以上按一次实测运行估算，实际会有出入；网页搜索工具可能另外计费。最后一列是没有任何复用的最坏情况：每只股票每天只算一次、结果共用，或者夜间批量处理（约半价），费用会低很多。</span>
+          </p>
+          <p>
+            <span lang="en"><b>Other models work too.</b> The briefs are plain text and the analysts return plain JSON, so you can run the same steps on OpenAI, Google, open-weight or other models. Multiply that provider's current prices by the token profile above for a first estimate, and record the model in the ledger so results from different models are scored separately.</span>
+            <span lang="zh"><b>也可以用其他模型。</b>分析师的指令是纯文本，输出是纯 JSON，所以同样的步骤可以在 OpenAI、Google、开源模型等上运行。用该模型当前的价格乘以上面的用量做初步估算，并在台账里记下模型名称，不同模型的结果分开打分。</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="wrap">
+          <h2><span lang="en">Limits</span><span lang="zh">局限</span></h2>
+          <ul class="plain">
+            <li>
+              <span lang="en">Language models are not calibrated forecasters. The panel's votes are opinions, not odds.</span>
+              <span lang="zh">语言模型不是经过校准的预测器，小组的票数是观点，不是胜率。</span>
+            </li>
+            <li>
+              <span lang="en">Facts can be wrong or stale. Every figure is cited so you can check it; company filings outrank news.</span>
+              <span lang="zh">事实可能有误或过时。每个数字都有出处可查；公司公告的可信度高于新闻报道。</span>
+            </li>
+            <li>
+              <span lang="en">A few settled calls prove nothing. Dozens across different markets are needed before a hit rate means much.</span>
+              <span lang="zh">少量结算记录说明不了什么，要积累几十笔、跨过不同行情，命中率才有参考意义。</span>
+            </li>
+            <li>
+              <span lang="en">If you publish a result, label it as an unverified model opinion and keep the sources. The skill includes a publishing checklist.</span>
+              <span lang="zh">如果要公开发布结果，请标明这是未经验证的模型观点并保留来源。技能里附有发布前检查清单。</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <span lang="en">Lévy Quant research tools. For research and education only. Not investment advice. Prices and model availability change; check the provider's current pricing.</span>
+          <span lang="zh">Lévy Quant 研究工具，仅供研究与教育，不构成投资建议。价格和模型会变化，请以各家当前公布的价格为准。</span>
+        </p>
+        <p><a href="../"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a> · <a href="https://levyquant.ai/" target="_blank" rel="noopener">levyquant.ai</a> · <a href="https://github.com/Rexmiao/research-desk" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </footer>
+
+    <script>
+      // Language and theme, with the same keys and rules as the Research Desk home page:
+      // English by default, a choice lasts for this tab's visit only, ?lang= wins.
+      (function () {
+        "use strict";
+        var root = document.documentElement;
+        function store(key, value) {
+          try {
+            if (value === undefined) return window.sessionStorage.getItem(key);
+            window.sessionStorage.setItem(key, value);
+          } catch (e) {
+            /* storage may be blocked; the page works without it */
+          }
+          return null;
+        }
+        try {
+          window.localStorage.removeItem("lq-lang");
+        } catch (e) {
+          /* storage may be blocked */
+        }
+        function setLang(lang) {
+          root.setAttribute("data-lang", lang);
+          root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+          document.getElementById("lang-btn").setAttribute("aria-checked", String(lang === "en"));
+          document.title = lang === "zh" ? "stock-signal 技能 · Lévy Quant 研究台" : "stock-signal Skill · Lévy Quant Research Desk";
+        }
+        var q = new URLSearchParams(window.location.search).get("lang");
+        var lang = q === "zh" || q === "en" ? q : store("lq-lang") || "en";
+        if (q === "zh" || q === "en") store("lq-lang", q);
+        setLang(lang === "zh" ? "zh" : "en");
+        if (store("lq-theme") === "light") root.setAttribute("data-theme", "light");
+        document.getElementById("lang-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+          store("lq-lang", next);
+          setLang(next);
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", next);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {
+            /* the address is a convenience */
+          }
+        });
+        document.getElementById("theme-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          store("lq-theme", next);
+        });
+      })();
+    </script>
+  </body>
+</html>
