@@ -484,7 +484,7 @@
     var items = [
       [String(state.reports.length), t("Research Briefs", "研究简报")],
       [String(state.equity.length), t("Earnings & Sector Reports", "财报与行业报告")],
-      ["1", t("Skill: stock-signal →", "技能：stock-signal →"), "stock-signal/"],
+      ["1", t("Skill: stock-signal →", "技能：stock-signal →"), "stock-signal/index.html"],
       [String(uniq(state.reports.concat(state.equity), "ticker").length), t("Tickers & Sectors", "标的与行业")],
       [dates.length ? dates[dates.length - 1] : "–", t("Latest", "最新日期")],
     ];
