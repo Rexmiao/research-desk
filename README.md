@@ -19,7 +19,7 @@ Lévy Quant 的定性研究笔记：由 AI 研究代理起草的公司、行业�
 
 ## Files
 
-- `docs/`: the site, served by GitHub Pages. No build step.
-- `docs/data/reports.json` and `docs/data/reports/`: the published notes.
+- `hf_space/`: the site. It is static, with no build step, and is hosted as a Hugging Face static Space ([Rexymiao/levyquant-research-desk](https://huggingface.co/spaces/Rexymiao/levyquant-research-desk)).
+- `hf_space/data/reports.json` and `hf_space/data/reports/`: the published notes.
 
 Market data and news come from third-party providers named in each note's sources.
