@@ -24,6 +24,12 @@ Lévy Quant 的定性研究笔记：由 AI 研究代理起草的公司、行业�
 
 Market data and news come from third-party providers named in each note's sources.
 
+## Related projects · 相关项目
+
+- [Earnings and Sector Research](https://research.levyquant.ai/#equity) (财报与行业研究): longer reports from company filings, shown in this site's second section; source files in [Rexmiao/equity-research](https://github.com/Rexmiao/equity-research).
+- [Investment Research on the Lévy Quant hub](https://levyquant.ai/#invest) (总站投研栏) and the [project page](https://rexy.levyquant.ai/projects/research-desk/) (个人网站项目页).
+- [Alpha Trading Lab research index](https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/research/README.md) (Alpha Lab 研究目录) and the [Lévy Quant Daily Briefing](https://daily.levyquant.ai/) (日报).
+
 ## Licence
 
 Code is under the MIT License (`LICENSE`). The author's written content is under CC BY-NC 4.0 (`LICENSE-CONTENT.md`); cited third-party data and news are not covered.
