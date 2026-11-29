@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", q: "", pendingNote: null, current: null };
+  var state = { reports: [], equity: [], equityFailed: false, ticker: "all", model: "all", q: "", tq: "", pendingNote: null, current: null };
 
   // The Equity Research index and its reports are read from this one public repository only.
   var EQ_INDEX = "https://raw.githubusercontent.com/Rexmiao/equity-research/main/docs/research/index.json";
@@ -249,6 +249,111 @@
     return group;
   }
 
+  // ---- ticker picker: type to find a ticker or sector; the list shows how many notes each has ----
+  var PICKER_ROWS = 8;
+  function tickerItems() {
+    var map = {};
+    state.reports.concat(state.equity).forEach(function (r) {
+      if (!r.ticker || r.ticker === "—") return;
+      var item = map[r.ticker] || (map[r.ticker] = { name: r.ticker, count: 0, sector: true });
+      item.count += 1;
+      // A name is a sector only when every note under it is a sector report.
+      if (r.kind !== "sector") item.sector = false;
+    });
+    return Object.keys(map)
+      .map(function (k) {
+        return map[k];
+      })
+      .sort(function (a, b) {
+        return b.count - a.count || (a.name < b.name ? -1 : 1);
+      });
+  }
+
+  function renderTickerPicker() {
+    var box = document.getElementById("ticker-picker");
+    if (!box) return;
+    if (!box.firstChild) {
+      var label = el("label", "picker-label");
+      label.setAttribute("for", "ticker-search");
+      var input = el("input", "picker-input");
+      input.type = "search";
+      input.id = "ticker-search";
+      input.maxLength = 12;
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.addEventListener("input", function () {
+        state.tq = input.value.trim().toUpperCase();
+        renderTickerPicker();
+      });
+      input.addEventListener("keydown", function (e) {
+        // Enter picks the only or the exact match.
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var found = tickerItems().filter(function (it) {
+          return it.name.indexOf(state.tq) >= 0;
+        });
+        var exact = found.filter(function (it) {
+          return it.name === state.tq;
+        })[0];
+        var pick = exact || (found.length === 1 ? found[0] : null);
+        if (pick) {
+          state.ticker = pick.name;
+          render();
+        }
+      });
+      box.appendChild(label);
+      box.appendChild(input);
+      box.appendChild(el("div", "picker-current"));
+      box.appendChild(el("ul", "picker-list"));
+      box.appendChild(el("p", "picker-more"));
+    }
+    var all = tickerItems();
+    box.querySelector(".picker-label").textContent = t("Ticker or sector", "标的或行业");
+    box.querySelector(".picker-input").placeholder = t("Type to find, e.g. NVDA", "输入查找，例如 NVDA");
+
+    var current = box.querySelector(".picker-current");
+    current.replaceChildren();
+    if (state.ticker !== "all") {
+      current.appendChild(el("span", "picker-chosen", state.ticker));
+      var clear = el("button", "picker-clear", t("Show all", "显示全部"));
+      clear.type = "button";
+      clear.addEventListener("click", function () {
+        state.ticker = "all";
+        render();
+      });
+      current.appendChild(clear);
+    }
+
+    var q = state.tq || "";
+    var found = all.filter(function (it) {
+      return it.name.indexOf(q) >= 0;
+    });
+    var list = box.querySelector(".picker-list");
+    list.replaceChildren.apply(
+      list,
+      found.slice(0, PICKER_ROWS).map(function (it) {
+        var li = el("li");
+        var b = el("button", "picker-item");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(state.ticker === it.name));
+        b.appendChild(el("span", "picker-name", it.name));
+        if (it.sector) b.appendChild(el("span", "picker-kind", t("sector", "行业")));
+        b.appendChild(el("span", "picker-count", String(it.count)));
+        b.addEventListener("click", function () {
+          state.ticker = state.ticker === it.name ? "all" : it.name;
+          render();
+        });
+        li.appendChild(b);
+        return li;
+      }),
+    );
+    var more = box.querySelector(".picker-more");
+    var rest = found.length - Math.min(found.length, PICKER_ROWS);
+    if (!found.length) more.textContent = t("No ticker or sector matches “" + q + "”.", "没有匹配“" + q + "”的标的或行业。");
+    else if (rest > 0) more.textContent = t(rest + " more. Type to narrow the list.", "还有 " + rest + " 个，继续输入可缩小范围。");
+    else more.textContent = q ? "" : t(all.length + " in total, most notes first.", "共 " + all.length + " 个，按笔记数排序。");
+  }
+
   function uniq(list, key) {
     var out = [];
     list.forEach(function (r) {
@@ -321,11 +426,8 @@
       ? t(eqList.length + " of " + state.equity.length + " reports", "显示 " + eqList.length + " / " + state.equity.length + " 份")
       : "";
 
-    var filters = document.getElementById("filters");
-    filters.replaceChildren(
-      chipGroup(t("Ticker", "标的"), "ticker", uniq(state.reports.concat(state.equity), "ticker")),
-      chipGroup(t("Model", "模型"), "model", uniq(state.reports, "model")),
-    );
+    renderTickerPicker();
+    document.getElementById("model-filter").replaceChildren(chipGroup(t("Model", "模型"), "model", uniq(state.reports, "model")));
 
     var stats = document.getElementById("stats");
     var dates = state.reports

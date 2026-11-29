@@ -417,6 +417,107 @@ section {
   gap: 0.7rem;
 }
 
+/* Ticker picker: a search box over a short list with counts, instead of one chip per ticker. */
+.picker-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-bottom: 0.3rem;
+}
+
+.picker-input {
+  width: 100%;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--text);
+  background: var(--card-2);
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+}
+
+.picker-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.picker-current {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.picker-current:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+.picker-chosen {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.picker-clear {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.picker-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  border-color: transparent;
+  background: var(--card-2);
+}
+
+.picker-item[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.picker-name {
+  font-weight: 600;
+}
+
+.picker-kind {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  color: var(--text-light);
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+}
+
+.picker-count {
+  margin-left: auto;
+  color: var(--text-light);
+}
+
+.picker-more {
+  margin: 0.4rem 0 0;
+  font-size: 0.76rem;
+  color: var(--text-light);
+}
+
 .filter-group {
   display: flex;
   gap: 0.35rem;
