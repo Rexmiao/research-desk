@@ -31,6 +31,9 @@
     btn.setAttribute("lang", lang === "zh" ? "en" : "zh");
     document.title = lang === "zh" ? "研究台 · Lévy Quant" : "Research Desk · Lévy Quant";
     render();
+    // An open note follows the language: its title and text are loaded again.
+    var dialog = document.getElementById("reader");
+    if (dialog && dialog.open && state.current) openReader(state.current);
   }
 
   function initControls() {
@@ -98,6 +101,11 @@
     var path = e.url.slice(EQ_BLOB.length);
     if (!/^[A-Za-z0-9._\/-]+\.md$/.test(path) || path.indexOf("..") >= 0) return null;
     if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(String(e.id))) return null;
+    var pathEn = null;
+    if (typeof e.url_en === "string" && e.url_en.indexOf(EQ_BLOB) === 0) {
+      var p = e.url_en.slice(EQ_BLOB.length);
+      if (/^[A-Za-z0-9._\/-]+\.md$/.test(p) && p.indexOf("..") < 0) pathEn = EQ_RAW + p;
+    }
     var cov = /^coverage\/([A-Z0-9.]{1,8})\//.exec(path);
     var sec = /^sectors\/([a-z0-9-]{1,24})\//.exec(path);
     return {
@@ -113,7 +121,9 @@
       status: "published",
       language: "zh",
       path: EQ_RAW + path,
+      path_en: pathEn,
       github: e.url,
+      github_en: pathEn ? e.url_en : null,
     };
   }
 
@@ -161,7 +171,7 @@
     top.appendChild(el("div", "ticker", r.ticker));
     var head = el("div", "note-head");
     head.appendChild(el("h3", "", zh() ? r.title_zh : r.title_en));
-    head.appendChild(el("p", "meta", r.date + " · " + kindLabel(r.kind) + " · " + (r.language === "zh" ? t("Chinese text", "中文正文") : t("English text", "英文正文"))));
+    head.appendChild(el("p", "meta", r.date + " · " + kindLabel(r.kind) + " · " + (r.path_en ? t("English and Chinese", "中英文") : t("Chinese only", "仅中文"))));
     top.appendChild(head);
     top.appendChild(el("span", "pill " + (r.status === "published" ? "reviewed" : r.status), statusLabel(r.status)));
     node.appendChild(top);
@@ -392,27 +402,40 @@
     var banner = document.getElementById("reader-banner");
     banner.hidden = !BANNERS[r.status];
     if (BANNERS[r.status]) banner.textContent = zh() ? BANNERS[r.status][1] : BANNERS[r.status][0];
+    state.current = r;
+    // The text follows the page language. Without an English version, say so instead of silently showing Chinese.
+    var wantEn = !zh();
+    var useEn = wantEn && !!r.path_en;
+    var missingEn = wantEn && !r.path_en;
+    document.getElementById("reader-lang").textContent = zh() ? "EN" : "中文";
     var links = document.getElementById("reader-links");
-    links.hidden = r.source !== "equity";
+    links.hidden = r.source !== "equity" && !missingEn;
+    links.replaceChildren();
+    if (missingEn) links.appendChild(el("span", "missing-en", "English version not available yet. The Chinese original is shown below."));
     if (r.source === "equity") {
+      if (missingEn) links.appendChild(document.createTextNode(" · "));
       var a = el("a", "", t("Original on GitHub", "GitHub 原文"));
-      a.href = r.github;
+      a.href = useEn ? r.github_en : r.github;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      links.replaceChildren(a);
+      links.appendChild(a);
     }
+    var bodyPath = useEn ? r.path_en : r.path;
+    body.setAttribute("lang", useEn ? "en" : "zh-CN");
     body.textContent = t("Loading…", "加载中…");
     if (!dialog.open) {
       if (typeof dialog.showModal === "function") dialog.showModal();
       else dialog.setAttribute("open", "");
     }
     setNoteInAddress(r.id);
-    fetch(r.path)
+    fetch(bodyPath)
       .then(function (res) {
         if (!res.ok) throw new Error(String(res.status));
         return res.text();
       })
       .then(function (md) {
+        // A slower earlier request must not overwrite the note or language chosen since.
+        if (state.current !== r || bodyPath !== (!zh() && r.path_en ? r.path_en : r.path)) return;
         body.innerHTML = renderMarkdown(md, r.id);
         dialog.scrollTop = 0;
       })
@@ -425,6 +448,9 @@
     var dialog = document.getElementById("reader");
     document.getElementById("reader-close").addEventListener("click", function () {
       dialog.close();
+    });
+    document.getElementById("reader-lang").addEventListener("click", function () {
+      document.getElementById("lang-btn").click();
     });
     dialog.addEventListener("close", function () {
       // The event arrives late: leave the address alone if another note was opened meanwhile.

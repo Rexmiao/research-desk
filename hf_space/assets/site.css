@@ -559,6 +559,18 @@ dialog::backdrop {
   border-bottom: 1px solid var(--divider);
 }
 
+.reader-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex: none;
+}
+
+.missing-en {
+  color: var(--spark);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+}
+
 .banner {
   margin: 0;
   padding: 0.6rem 1.2rem;

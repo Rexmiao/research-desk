@@ -21,7 +21,8 @@
       "approved": "2026-11-29, by the user after reading the checked version",
       "source_file": "2026-11-29_NVDA_snapshot.md",
       "sources": 13,
-      "path": "data/reports/nvda-snapshot-2026-11-29.md"
+      "path": "data/reports/nvda-snapshot-2026-11-29.md",
+      "path_en": "data/reports/nvda-snapshot-2026-11-29.en.md"
     }
   ]
 }
