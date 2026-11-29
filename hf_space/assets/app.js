@@ -70,12 +70,20 @@
       box.value = query.slice(0, 80);
       state.q = box.value.trim();
     }
-    var lang = q === "zh" || q === "en" ? q : store("local", "lq-lang") || "en";
+    // English by default on every new visit. A choice of Chinese lasts for this tab's visit only
+    // (sessionStorage); the permanent key older versions wrote is removed.
+    try {
+      window.localStorage.removeItem("lq-lang");
+    } catch (e) {
+      /* storage may be blocked */
+    }
+    var lang = q === "zh" || q === "en" ? q : store("session", "lq-lang") || "en";
+    if (q === "zh" || q === "en") store("session", "lq-lang", q);
     setLang(lang === "zh" ? "zh" : "en");
     if (store("session", "lq-theme") === "light") root.setAttribute("data-theme", "light");
     document.getElementById("lang-btn").addEventListener("click", function () {
       var next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
-      store("local", "lq-lang", next);
+      store("session", "lq-lang", next);
       setLang(next);
       // Keep the address in step, so a copied link opens in the language being read.
       try {
@@ -279,7 +287,7 @@
       metrics.appendChild(metric(t("Model", "模型"), r.model));
       metrics.appendChild(metric(t("Data", "数据"), r.data));
       metrics.appendChild(metric(t("Sources", "出处"), String(r.sources)));
-      metrics.appendChild(metric(t("Run", "运行"), r.seconds + "s · " + compact(r.tokens_in) + " in"));
+      metrics.appendChild(metric(t("Run", "运行"), typeof r.seconds === "number" ? r.seconds + "s · " + compact(r.tokens_in) + " in" : t("not recorded", "未记录")));
       node.appendChild(metrics);
     }
     var actions = el("div", "note-actions");
