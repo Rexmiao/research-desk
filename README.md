@@ -23,3 +23,7 @@ Lévy Quant 的定性研究笔记：由 AI 研究代理起草的公司、行业�
 - `hf_space/data/reports.json` and `hf_space/data/reports/`: the published notes.
 
 Market data and news come from third-party providers named in each note's sources.
+
+## Licence
+
+Code is under the MIT License (`LICENSE`). The author's written content is under CC BY-NC 4.0 (`LICENSE-CONTENT.md`); cited third-party data and news are not covered.
