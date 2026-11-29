@@ -6,7 +6,7 @@
     <title>stock-signal Skill · Lévy Quant Research Desk</title>
     <meta
       name="description"
-      content="A Claude skill that runs four independent analyst perspectives on a stock versus SPY, tallies their votes with a fixed script, and logs every call so its hit rate can be measured. Research, not investment advice."
+      content="A Claude skill that judges a stock versus SPY on four independent factors, tallies their votes with a fixed script, and logs every call so its hit rate can be measured. Research, not investment advice."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,8 +15,8 @@
       rel="stylesheet"
     />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../assets/site.css?v=20261129t" />
-    <link rel="stylesheet" href="../assets/tool.css?v=20261129t" />
+    <link rel="stylesheet" href="../assets/site.css?v=20261129u" />
+    <link rel="stylesheet" href="../assets/tool.css?v=20261129u" />
   </head>
   <body class="tool">
     <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
@@ -44,12 +44,12 @@
         <div class="wrap">
           <p class="eyebrow"><span lang="en">Claude Skill</span><span lang="zh">Claude 技能</span></p>
           <h1>
-            <span lang="en">stock-signal: A Four-Analyst Model View on Any US Stock</span>
-            <span lang="zh">stock-signal：对任意美股给出四位分析师的模型观点</span>
+            <span lang="en">stock-signal: A Four-Factor Model View on Any US Stock</span>
+            <span lang="zh">stock-signal：从四个因子对任意美股给出模型观点</span>
           </h1>
           <p class="lede">
-            <span lang="en">Type a ticker. The skill gathers public data with sources, asks four independent analysts how the stock should do versus SPY, tallies their votes with a fixed script, writes a cited note in English and Chinese, and logs the call so its hit rate can be checked later.</span>
-            <span lang="zh">输入股票代码后，这个技能会从公开资料整理带出处的事实，请四位独立的分析师判断这只股票相对 SPY 的表现，用固定脚本计票，写出中英文带引用的研报，并把这次判断记进台账，日后可以核对命中率。</span>
+            <span lang="en">Type a ticker. The skill gathers public data with sources, judges on four independent factors how the stock should do versus SPY, tallies their votes with a fixed script, writes a cited note in English and Chinese, and logs the call so its hit rate can be checked later.</span>
+            <span lang="zh">输入股票代码后，这个技能会从公开资料整理带出处的事实，从四个独立的因子判断这只股票相对 SPY 的表现，用固定脚本计票，写出中英文带引用的研报，并把这次判断记进台账，日后可以核对命中率。</span>
           </p>
           <p class="callout">
             <span lang="en"><b>Research, not investment advice.</b> The skill gives model opinions from public data. It never says “buy” or “sell”, gives no price targets or position sizes, and shows votes as counts, not probabilities. It has not been validated by a backtest; that is what the ledger is for.</span>
@@ -78,9 +78,9 @@
             </div>
             <div class="panel">
               <span class="step-no">02</span>
-              <b><span lang="en">Four Analysts</span><span lang="zh">四位分析师</span></b>
-              <span lang="en">Fundamentals, valuation, momentum, and risk &amp; catalysts. Each sees only the fact sheet and returns bullish, neutral, bearish or abstain versus SPY, with cited reasons.</span>
-              <span lang="zh">基本面、估值、动量、风险与催化剂。每位只看事实表，给出相对 SPY 偏多、中性、偏空或弃权，并附带引用的理由。</span>
+              <b><span lang="en">Four Factors</span><span lang="zh">四个因子</span></b>
+              <span lang="en">Fundamentals, valuation, momentum, and risk &amp; catalysts. Each is judged from the fact sheet alone and returns bullish, neutral, bearish or abstain versus SPY, with cited reasons.</span>
+              <span lang="zh">基本面、估值、动量、风险与催化剂。每个因子只看事实表，给出相对 SPY 偏多、中性、偏空或弃权，并附带引用的理由。</span>
             </div>
             <div class="panel">
               <span class="step-no">03</span>
@@ -103,14 +103,14 @@
           <h2><span lang="en">Example: NVDA, 20 Trading Days From 2026-11-27</span><span lang="zh">示例：NVDA，2026-11-27 起 20 个交易日</span></h2>
           <!-- EXAMPLE_START: one real run of the skill. Publishing it needs the author's consent for this run. -->
           <p class="callout result">
-            <span lang="en"><b>Panel: Neutral versus SPY.</b> 1 bullish / 1 neutral / 2 bearish / 0 abstained. Reference closes on 2026-11-27: NVDA $150.49, SPY $728.32 (Yahoo Finance). Settles after 2026-12-25. Four separate analyst agents, each saw only the fact sheet. This is an unverified model opinion: it has not been through this site's review.</span>
-            <span lang="zh"><b>小组结论：相对 SPY 中性。</b>偏多 1／中性 1／偏空 2／弃权 0。2026-11-27 参考收盘价：NVDA $150.49，SPY $728.32（Yahoo Finance）。2026-12-25 之后结算。四位分析师分别独立运行，每位只看到事实表。这是未经验证的模型观点，没有经过本站的复核流程。</span>
+            <span lang="en"><b>Panel: Neutral versus SPY.</b> 1 bullish / 1 neutral / 2 bearish / 0 abstained. Reference closes on 2026-11-27: NVDA $150.49, SPY $728.32 (Yahoo Finance). Settles after 2026-12-25. Four factors judged separately, each from the fact sheet alone. This is an unverified model opinion: it has not been through this site's review.</span>
+            <span lang="zh"><b>小组结论：相对 SPY 中性。</b>偏多 1／中性 1／偏空 2／弃权 0。2026-11-27 参考收盘价：NVDA $150.49，SPY $728.32（Yahoo Finance）。2026-12-25 之后结算。四个因子分别独立判断，每个只看事实表。这是未经验证的模型观点，没有经过本站的复核流程。</span>
           </p>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th><span lang="en">Analyst</span><span lang="zh">分析师</span></th>
+                  <th><span lang="en">Factor</span><span lang="zh">因子</span></th>
                   <th class="nowrap"><span lang="en">View vs SPY</span><span lang="zh">相对 SPY</span></th>
                   <th><span lang="en">Strongest Points (Abridged)</span><span lang="zh">主要理由（节选）</span></th>
                 </tr>
@@ -218,8 +218,8 @@
             <span lang="zh">以上按一次实测运行估算，实际会有出入；网页搜索工具可能另外计费。最后一列是没有任何复用的最坏情况：每只股票每天只算一次、结果共用，或者夜间批量处理（约半价），费用会低很多。</span>
           </p>
           <p>
-            <span lang="en"><b>Other models work too.</b> The briefs are plain text and the analysts return plain JSON, so you can run the same steps on OpenAI, Google, open-weight or other models. Multiply that provider's current prices by the token profile above for a first estimate, and record the model in the ledger so results from different models are scored separately.</span>
-            <span lang="zh"><b>也可以用其他模型。</b>分析师的指令是纯文本，输出是纯 JSON，所以同样的步骤可以在 OpenAI、Google、开源模型等上运行。用该模型当前的价格乘以上面的用量做初步估算，并在台账里记下模型名称，不同模型的结果分开打分。</span>
+            <span lang="en"><b>Other models work too.</b> The factor briefs are plain text and each returns plain JSON, so you can run the same steps on OpenAI, Google, open-weight or other models. Multiply that provider's current prices by the token profile above for a first estimate, and record the model in the ledger so results from different models are scored separately.</span>
+            <span lang="zh"><b>也可以用其他模型。</b>各因子的指令是纯文本，输出是纯 JSON，所以同样的步骤可以在 OpenAI、Google、开源模型等上运行。用该模型当前的价格乘以上面的用量做初步估算，并在台账里记下模型名称，不同模型的结果分开打分。</span>
           </p>
         </div>
       </section>
