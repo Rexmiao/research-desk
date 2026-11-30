@@ -15,8 +15,8 @@
       rel="stylesheet"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=20261129x" />
-    <link rel="stylesheet" href="assets/tool.css?v=20261129x" />
+    <link rel="stylesheet" href="assets/site.css?v=20261130d" />
+    <link rel="stylesheet" href="assets/tool.css?v=20261130d" />
   </head>
   <body>
     <a class="skip" href="#reports"><span lang="en">Skip to reports</span><span lang="zh">跳到报告</span></a>
@@ -28,8 +28,7 @@
         <nav class="nav-links" aria-label="Sections">
           <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么生成</span></a>
           <a href="#limits"><span lang="en">Limits</span><span lang="zh">限制</span></a>
-          <a class="nav-skill" href="stock-signal/index.html"><span lang="en">stock-signal Skill</span><span lang="zh">stock-signal 技能</span></a>
-          <a class="nav-skill" href="stock-playbook/index.html"><span lang="en">stock-playbook Skill</span><span lang="zh">stock-playbook 技能</span></a>
+          <a class="nav-skill" href="#skills"><span lang="en">Skills</span><span lang="zh">技能</span></a>
         </nav>
         <div class="controls">
           <button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
@@ -40,7 +39,8 @@
 
     <main>
       <section class="hero">
-        <div class="wrap">
+        <div class="wrap hero-grid">
+          <div class="hero-main">
           <p class="eyebrow"><span lang="en">Research</span><span lang="zh">研究</span></p>
           <h1>
             <span lang="en">Research Notes With Every Figure Cited</span>
@@ -50,62 +50,40 @@
             <span lang="en">Two kinds of research in one place: short research briefs drafted by AI research agents, and longer earnings and sector reports. Each figure points to where it came from. Research only: nothing here places or suggests an order.</span>
             <span lang="zh">两类研究放在一处：由 AI 研究代理起草的研究简报，以及篇幅更长的财报与行业报告。每个数字都指向它的来源。这里只做研究，不下单，也不给出下单建议。</span>
           </p>
-          <div class="skill-banners">
-          <a class="skill-banner" href="stock-signal/index.html">
-            <span class="skill-tag"><span lang="en">Skill</span><span lang="zh">技能</span></span>
-            <span class="skill-text">
-              <b><span lang="en">Try the stock-signal skill</span><span lang="zh">试用 stock-signal 技能</span></b>
-              <span lang="en">Four factors, one model view on any US stock versus SPY. Free download for Claude.</span>
-              <span lang="zh">从四个因子对任意美股给出相对 SPY 的模型观点。可免费下载，在 Claude 里使用。</span>
-            </span>
-            <span class="skill-go" aria-hidden="true">→</span>
-          </a>
-          <a class="skill-banner" href="stock-playbook/index.html">
-            <span class="skill-tag"><span lang="en">Skill</span><span lang="zh">技能</span></span>
-            <span class="skill-text">
-              <b><span lang="en">Try the stock-playbook skill</span><span lang="zh">试用 stock-playbook 技能</span></b>
-              <span lang="en">Ten fixed analysis plays, from 10-K risk diff to DCF and backtests. Free download for Claude.</span>
-              <span lang="zh">股票十法：十个固定的分析模块，从 10-K 风险对比到 DCF 和回测。可免费下载，在 Claude 里使用。</span>
-            </span>
-            <span class="skill-go" aria-hidden="true">→</span>
-          </a>
-          </div>
           <form class="search" id="search-form" role="search">
             <input type="search" id="search" name="q" maxlength="80" autocomplete="off" spellcheck="false" />
           </form>
           <div class="stats" id="stats" aria-live="polite"></div>
+          </div>
+          <aside class="skills-card" aria-labelledby="skills-card-title">
+            <p class="label" id="skills-card-title"><span lang="en">Claude Skills · Free Download</span><span lang="zh">Claude 技能 · 免费下载</span></p>
+            <a class="skill-row" href="stock-signal/index.html">
+              <span class="skill-row-text">
+                <b>stock-signal</b>
+                <span lang="en">Four factors, one model view on any US stock versus SPY.</span>
+                <span lang="zh">从四个因子对任意美股给出相对 SPY 的模型观点。</span>
+              </span>
+              <span class="skill-go" aria-hidden="true">→</span>
+            </a>
+            <a class="skill-row" href="stock-playbook/index.html">
+              <span class="skill-row-text">
+                <b>stock-playbook</b>
+                <span lang="en">Ten fixed analysis plays, from 10-K risk diff to DCF and backtests.</span>
+                <span lang="zh">股票十法：十个固定的分析模块，从 10-K 风险对比到 DCF 和回测。</span>
+              </span>
+              <span class="skill-go" aria-hidden="true">→</span>
+            </a>
+            <p class="skills-card-foot">
+              <span lang="en">Research methods you run yourself, in your own Claude account. <a href="#skills">About the skills</a></span>
+              <span lang="zh">打包好的研究方法，在你自己的 Claude 账户里运行。<a href="#skills">技能介绍</a></span>
+            </p>
+          </aside>
         </div>
       </section>
 
       <section id="reports">
         <div class="wrap layout">
-          <aside class="side" id="how">
-            <div class="panel">
-              <p class="label"><span lang="en">How a Note Is Made</span><span lang="zh">一篇笔记是怎么来的</span></p>
-              <ol class="steps">
-                <li>
-                  <b><span lang="en">A Question</span><span lang="zh">一个问题</span></b>
-                  <span lang="en">Typed on our own computer, such as a company snapshot or an earnings review.</span>
-                  <span lang="zh">在我们自己的电脑上提出，例如公司速览或财报回顾。</span>
-                </li>
-                <li>
-                  <b><span lang="en">Data Tools</span><span lang="zh">数据工具</span></b>
-                  <span lang="en">The agent reads quotes, statements, estimates and news, then computes returns and risk from them.</span>
-                  <span lang="zh">研究代理读取报价、财报、预期和新闻，再用这些数据计算收益和风险。</span>
-                </li>
-                <li>
-                  <b><span lang="en">A Model Writes</span><span lang="zh">模型写作</span></b>
-                  <span lang="en">The answer is written by the model named on the card, with a numbered source after each figure.</span>
-                  <span lang="zh">由卡片上标明的模型写出回答，每个数字后面有编号出处。</span>
-                </li>
-                <li>
-                  <b><span lang="en">A Person Checks</span><span lang="zh">人工复核</span></b>
-                  <span lang="en">A note is marked Reviewed only after it is checked against its sources and approved.</span>
-                  <span lang="zh">对照出处核对并获得同意之后，笔记才会标为“已复核”。</span>
-                </li>
-              </ol>
-            </div>
-
+          <aside class="side">
             <div class="panel">
               <p class="label"><span lang="en">Filter</span><span lang="zh">筛选</span></p>
               <div class="filters" id="filters">
@@ -142,8 +120,8 @@
               <p class="count" id="count"></p>
             </div>
             <p class="list-intro">
-              <span lang="en">Snapshots, previews and macro notes drafted with AI assistance, checked against their cited sources before publication.</span>
-              <span lang="zh">由 AI 协助整理的速览、前瞻与宏观笔记，公开前对照各篇出处核对。</span>
+              <span lang="en">Short snapshots and previews drafted by AI research agents, checked against independent sources before publication.</span>
+              <span lang="zh">由 AI 研究代理起草的速览和前瞻，篇幅较短，公开前对照独立来源核对。</span>
             </p>
             <div id="cards" class="cards"></div>
             <p id="empty" class="empty" hidden>
@@ -181,7 +159,6 @@
               <span lang="zh">打包好的研究方法，可以自己运行。它们在你自己的电脑或账户里运行，不在本站运行。</span>
             </p>
             <div class="cards">
-              <a class="note tool-card" href="treasury-credit-analysis/index.html"><div class="note-top"><div class="note-head"><h3><span lang="en">treasury-credit-analysis: Rates, the Curve and Credit</span><span lang="zh">treasury-credit-analysis：美债、曲线与信用</span></h3><p class="meta"><span lang="en">Reusable skill · generic download · English and Chinese page</span><span lang="zh">可复用技能 · 通用下载 · 中英文页面</span></p></div><span class="pill reviewed"><span lang="en">Skill</span><span lang="zh">技能</span></span></div><p class="note-summary"><span lang="en">Dated observations, matched-date changes, curve moves and HY OAS definitions. Keeps source vintages separate and avoids universal danger lines or mechanical stock-market forecasts.</span><span lang="zh">带日期的观测、同日变化、曲线走势与 HY OAS 定义。分清来源批次，不设统一危险线，不机械预测股市。</span></p><span class="note-go"><span lang="en">Open the Skill Page →</span><span lang="zh">打开技能页 →</span></span></a>
               <a class="note tool-card" href="stock-signal/index.html">
                 <div class="note-top">
                   <div class="ticker">SKILL</div>
@@ -217,6 +194,38 @@
           </div>
         </div>
       </section>
+
+      <section class="how-sec" id="how">
+        <div class="wrap">
+          <h2><span lang="en">How a Note Is Made</span><span lang="zh">一篇笔记是怎么来的</span></h2>
+          <div class="tool-grid">
+            <div class="panel">
+              <span class="step-no">01</span>
+              <b><span lang="en">A Question</span><span lang="zh">一个问题</span></b>
+              <span lang="en">Typed on our own computer, such as a company snapshot or an earnings review.</span>
+              <span lang="zh">在我们自己的电脑上提出，例如公司速览或财报回顾。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">02</span>
+              <b><span lang="en">Data Tools</span><span lang="zh">数据工具</span></b>
+              <span lang="en">The agent reads quotes, statements, estimates and news, then computes returns and risk from them.</span>
+              <span lang="zh">研究代理读取报价、财报、预期和新闻，再用这些数据计算收益和风险。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">03</span>
+              <b><span lang="en">A Model Writes</span><span lang="zh">模型写作</span></b>
+              <span lang="en">The answer is written by the model named on the card, with a numbered source after each figure.</span>
+              <span lang="zh">由卡片上标明的模型写出回答，每个数字后面有编号出处。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">04</span>
+              <b><span lang="en">A Person Checks</span><span lang="zh">人工复核</span></b>
+              <span lang="en">A note is marked Reviewed only after it is checked against its sources and approved.</span>
+              <span lang="zh">对照出处核对并获得同意之后，笔记才会标为“已复核”。</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <dialog id="reader" aria-labelledby="reader-title">
@@ -245,8 +254,8 @@
           <span lang="zh">仅供研究与教育，非投资建议。本页任何内容都不构成买卖任何证券的建议。</span>
         </p>
         <p>
-          <span lang="en">Drafted with the research tools named in each note, including TradingAgents and the Treasury and credit workflow. Each note identifies its data sources and checking scope.</span>
-          <span lang="zh">使用各篇注明的研究工具起草，包括 TradingAgents 和美债信用研究流程。每篇分别说明数据来源与核对范围。</span>
+          <span lang="en">Drafted with the open-source TradingAgents research tool. Market data and news come from third-party providers named in each note's sources.</span>
+          <span lang="zh">使用开源研究工具 TradingAgents 起草。行情和新闻来自各篇出处中列明的第三方数据提供方。</span>
         </p>
         <p>
           <span lang="en">The author's text is licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>; code under the <a href="https://github.com/Rexmiao/research-desk/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. Cited third-party data and news are not covered.</span>
@@ -256,6 +265,6 @@
       </div>
     </footer>
 
-    <script src="assets/app.js?v=20261130-rates-review1"></script>
+    <script src="assets/app.js?v=20261130d"></script>
   </body>
 </html>
