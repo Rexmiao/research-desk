@@ -15,8 +15,8 @@
       rel="stylesheet"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/site.css?v=20261129v" />
-    <link rel="stylesheet" href="assets/tool.css?v=20261129v" />
+    <link rel="stylesheet" href="assets/site.css?v=20261129x" />
+    <link rel="stylesheet" href="assets/tool.css?v=20261129x" />
   </head>
   <body>
     <a class="skip" href="#reports"><span lang="en">Skip to reports</span><span lang="zh">跳到报告</span></a>
@@ -29,6 +29,7 @@
           <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么生成</span></a>
           <a href="#limits"><span lang="en">Limits</span><span lang="zh">限制</span></a>
           <a class="nav-skill" href="stock-signal/index.html"><span lang="en">stock-signal Skill</span><span lang="zh">stock-signal 技能</span></a>
+          <a class="nav-skill" href="stock-playbook/index.html"><span lang="en">stock-playbook Skill</span><span lang="zh">stock-playbook 技能</span></a>
         </nav>
         <div class="controls">
           <button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
@@ -49,6 +50,7 @@
             <span lang="en">Two kinds of research in one place: short research briefs drafted by AI research agents, and longer earnings and sector reports. Each figure points to where it came from. Research only: nothing here places or suggests an order.</span>
             <span lang="zh">两类研究放在一处：由 AI 研究代理起草的研究简报，以及篇幅更长的财报与行业报告。每个数字都指向它的来源。这里只做研究，不下单，也不给出下单建议。</span>
           </p>
+          <div class="skill-banners">
           <a class="skill-banner" href="stock-signal/index.html">
             <span class="skill-tag"><span lang="en">Skill</span><span lang="zh">技能</span></span>
             <span class="skill-text">
@@ -58,6 +60,16 @@
             </span>
             <span class="skill-go" aria-hidden="true">→</span>
           </a>
+          <a class="skill-banner" href="stock-playbook/index.html">
+            <span class="skill-tag"><span lang="en">Skill</span><span lang="zh">技能</span></span>
+            <span class="skill-text">
+              <b><span lang="en">Try the stock-playbook skill</span><span lang="zh">试用 stock-playbook 技能</span></b>
+              <span lang="en">Ten fixed analysis plays, from 10-K risk diff to DCF and backtests. Free download for Claude.</span>
+              <span lang="zh">股票十法：十个固定的分析模块，从 10-K 风险对比到 DCF 和回测。可免费下载，在 Claude 里使用。</span>
+            </span>
+            <span class="skill-go" aria-hidden="true">→</span>
+          </a>
+          </div>
           <form class="search" id="search-form" role="search">
             <input type="search" id="search" name="q" maxlength="80" autocomplete="off" spellcheck="false" />
           </form>
@@ -184,6 +196,21 @@
                 </p>
                 <span class="note-go"><span lang="en">Open the Skill Page →</span><span lang="zh">打开技能页 →</span></span>
               </a>
+              <a class="note tool-card" href="stock-playbook/index.html">
+                <div class="note-top">
+                  <div class="ticker">SKILL</div>
+                  <div class="note-head">
+                    <h3><span lang="en">stock-playbook: Ten Fixed Analysis Plays</span><span lang="zh">stock-playbook：股票十法，十个固定的分析模块</span></h3>
+                    <p class="meta"><span lang="en">Claude skill · free download · English and Chinese</span><span lang="zh">Claude 技能 · 免费下载 · 中英文</span></p>
+                  </div>
+                  <span class="pill reviewed"><span lang="en">Skill</span><span lang="zh">技能</span></span>
+                </div>
+                <p class="note-summary">
+                  <span lang="en">Ten plays, each with sourced data and a fixed Python script: 10-K risk diff, mean-reversion backtest, ATR trailing stop, valuation comparison, DCF, multi-factor rank, rate shock, diagonal spread, supply-chain risk and trade-journal review. The page includes a backtest of the factor rank, shown with its unfavourable result.</span>
+                  <span lang="zh">十个模块，每个都用带出处的数据和固定的 Python 脚本：10-K 风险对比、均值回归回测、ATR 追踪止损、估值对比、DCF、多因子排名、加息冲击、对角价差、供应链风险、交易日志复盘。页面里有多因子排名的回测，结果不理想也照实列出。</span>
+                </p>
+                <span class="note-go"><span lang="en">Open the Skill Page →</span><span lang="zh">打开技能页 →</span></span>
+              </a>
             </div>
             </div>
           </div>
@@ -228,6 +255,6 @@
       </div>
     </footer>
 
-    <script src="assets/app.js?v=20261129v"></script>
+    <script src="assets/app.js?v=20261129x"></script>
   </body>
 </html>

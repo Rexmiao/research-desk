@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>stock-playbook Skill · Lévy Quant Research Desk</title>
+    <meta
+      name="description"
+      content="A Claude skill with ten fixed analysis plays for US stocks: 10-K risk diff, backtests, ATR stops, valuation comparison, DCF, factor ranking, rate shock, diagonal spreads, supply-chain risk and trade-journal review. Sourced data, deterministic scripts. Research, not investment advice."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css?v=20261129x" />
+    <link rel="stylesheet" href="../assets/tool.css?v=20261129x" />
+  </head>
+  <body class="tool">
+    <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="https://levyquant.ai/" target="_blank" rel="noopener">Lévy Quant</a>
+        <a class="brand-sub" href="../index.html"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#plays"><span lang="en">Ten Plays</span><span lang="zh">十个模块</span></a>
+          <a href="#how"><span lang="en">How It Works</span><span lang="zh">怎么运作</span></a>
+          <a href="#tested"><span lang="en">Tested</span><span lang="zh">实测</span></a>
+          <a href="#install"><span lang="en">Install</span><span lang="zh">安装</span></a>
+          <a href="#cost"><span lang="en">Cost</span><span lang="zh">成本</span></a>
+          <a href="#limits"><span lang="en">Limits</span><span lang="zh">局限</span></a>
+        </nav>
+        <div class="controls">
+          <button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button>
+          <button type="button" id="theme-btn"><span lang="en">Light</span><span lang="zh">浅色</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow"><span lang="en">Claude Skill</span><span lang="zh">Claude 技能</span></p>
+          <h1>
+            <span lang="en">stock-playbook: Ten Fixed Analysis Plays for US Stocks</span>
+            <span lang="zh">stock-playbook（股票十法）：十个固定的美股分析模块</span>
+          </h1>
+          <p class="lede">
+            <span lang="en">Ask for a 10-K risk diff, a backtest, a DCF or a review of your trades. The skill gathers public data with sources, runs a fixed Python script for the arithmetic, and writes a note that lists every assumption and what the result cannot tell you.</span>
+            <span lang="zh">让它对比 10-K 风险、做回测、算 DCF 或复盘你的交易。技能会从公开资料整理带出处的数据，用固定的 Python 脚本完成计算，再写出一份列明全部假设、以及“这个结果不能说明什么”的报告。</span>
+          </p>
+          <p class="callout">
+            <span lang="en"><b>Research and scenarios, not investment advice.</b> The skill never says “buy” or “sell”, gives no price targets or position sizes, and never places orders. A DCF value is shown as “the value under these assumptions”, next to its sensitivity table. Backtests and scenarios are not forecasts.</span>
+            <span lang="zh"><b>这是研究与情景分析，不是投资建议。</b>技能不说“买入”“卖出”，不给目标价和仓位，也不会下单。DCF 的结果只表述为“在这些假设下的价值”，并附上敏感性表。回测与情景都不是预测。</span>
+          </p>
+          <div class="actions">
+            <a class="btn" href="stock-playbook.zip" download><span lang="en">Download the Skill (.zip)</span><span lang="zh">下载技能（.zip）</span></a>
+            <a class="btn alt" href="https://github.com/Rexmiao/equity-research/tree/main/skills/stock-playbook" target="_blank" rel="noopener"><span lang="en">Source on GitHub</span><span lang="zh">GitHub 源码</span></a>
+            <a class="btn alt" href="#tested"><span lang="en">See It Tested</span><span lang="zh">看实测</span></a>
+          </div>
+          <p class="small" style="margin: 0.9rem 0 0">
+            <span lang="en">This page only describes the skill. It runs on your own computer or Claude account; nothing on this site runs a model or takes a ticker.</span>
+            <span lang="zh">本页只介绍这个技能。技能在你自己的电脑或 Claude 账户里运行；本站不运行模型，也不接收股票代码。</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="plays">
+        <div class="wrap">
+          <h2><span lang="en">The Ten Plays</span><span lang="zh">十个模块</span></h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th><span lang="en">Play</span><span lang="zh">模块</span></th>
+                  <th><span lang="en">What It Does</span><span lang="zh">做什么</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1</td>
+                  <td class="nowrap"><span lang="en">10-K risk diff</span><span lang="zh">10-K 风险对比</span></td>
+                  <td><span lang="en">Compares this year's risk factors with last year's, flags new, removed and rewritten risks, and gives scenario ranges for the EBITDA impact.</span><span lang="zh">把今年 10-K 的风险因素和去年逐条对比，标出新增、删除和改写的风险，并给出对 EBITDA 影响的情景区间。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td class="nowrap"><span lang="en">Mean-reversion backtest</span><span lang="zh">均值回归回测</span></td>
+                  <td><span lang="en">Next-bar fills, costs, stop-loss and take-profit; parameters chosen in-sample, judged out-of-sample.</span><span lang="zh">下一根 K 线成交、计入成本、含止损止盈；参数只在样本内挑选，到样本外检验。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td class="nowrap"><span lang="en">ATR trailing stop</span><span lang="zh">ATR 追踪止损</span></td>
+                  <td><span lang="en">Designs a volatility-based stop and tests it against no stop and a fixed stop, including how often it whipsaws.</span><span lang="zh">设计按波动率调整的止损，并和不设止损、固定止损对比，统计被洗出去后又涨回来的次数。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td class="nowrap"><span lang="en">Valuation comparison</span><span lang="zh">估值对比</span></td>
+                  <td><span lang="en">Two stocks on five metrics at the same price date, with each one's own history for context.</span><span lang="zh">两只股票在同一价格日期按五个指标对比，并参照各自的历史区间。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td class="nowrap">DCF</td>
+                  <td><span lang="en">Five-year DCF with a WACC × terminal-growth sensitivity table and a reverse DCF; a rule-based mode sets every assumption from SEC data.</span><span lang="zh">五年 DCF，附折现率 × 永续增长率敏感性表和反向 DCF；规则化模式下所有假设都由 SEC 数据按固定规则生成。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">6</td>
+                  <td class="nowrap"><span lang="en">Multi-factor rank</span><span lang="zh">多因子排名</span></td>
+                  <td><span lang="en">Ranks a list on earnings yield, growth and RSI, shows each factor's contribution and how the ranking changes when weights change.</span><span lang="zh">按市盈率倒数、增长和 RSI 给一组股票排名，列出每个因子的贡献，以及权重改变时排名怎么变。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">7</td>
+                  <td class="nowrap"><span lang="en">Rate shock</span><span lang="zh">加息冲击</span></td>
+                  <td><span lang="en">From the 10-K debt note: what +100 to +300 bp does to a company's interest bill, coverage and free cash flow.</span><span lang="zh">根据 10-K 的债务附注，测算利率上升 100 到 300 个基点后，公司的利息支出、利息覆盖率和自由现金流会怎样变化。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">8</td>
+                  <td class="nowrap"><span lang="en">Diagonal spread (PMCC)</span><span lang="zh">对角价差（穷人备兑）</span></td>
+                  <td><span lang="en">Screens a real option chain for the long and short legs and shows cost, breakeven, payoff and early-assignment risk.</span><span lang="zh">在真实期权链里筛选长、短两腿，列出成本、盈亏平衡点、到期损益和提前行权风险。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">9</td>
+                  <td class="nowrap"><span lang="en">Supply-chain risk</span><span lang="zh">供应链风险</span></td>
+                  <td><span lang="en">Maps suppliers and customers by country, with a source required for every link, and scores the concentration.</span><span lang="zh">按国家画出供应商和客户关系，每条关系都必须有出处，并计算集中度。</span></td>
+                </tr>
+                <tr>
+                  <td class="num">10</td>
+                  <td class="nowrap"><span lang="en">Trade-journal review</span><span lang="zh">交易日志复盘</span></td>
+                  <td><span lang="en">Finds what your losing trades have in common, with sample sizes; your journal stays on your machine.</span><span lang="zh">找出亏损交易的共同点，并注明样本量；交易日志只留在你自己的电脑上。</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <h2><span lang="en">How Every Play Works</span><span lang="zh">每个模块的共同做法</span></h2>
+          <div class="tool-grid">
+            <div class="panel">
+              <span class="step-no">01</span>
+              <b><span lang="en">Sourced Data</span><span lang="zh">有出处的数据</span></b>
+              <span lang="en">SEC filings and XBRL, company releases and public prices, never remembered numbers. Every figure is labelled: reported, guidance, market data, third-party, calculation or assumption.</span>
+              <span lang="zh">来自 SEC 申报与 XBRL、公司公告和公开行情，从不用记忆里的数字。每个数字都标明类型：披露、指引、行情、第三方、计算或假设。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">02</span>
+              <b><span lang="en">Fixed Scripts</span><span lang="zh">固定脚本计算</span></b>
+              <span lang="en">Arithmetic runs in standard-library Python with 447 tests, so the same inputs always give the same numbers.</span>
+              <span lang="zh">计算全部由只用标准库的 Python 脚本完成，配有 447 个测试；同样的输入永远得到同样的数字。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">03</span>
+              <b><span lang="en">Honest Output</span><span lang="zh">如实的输出</span></b>
+              <span lang="en">Each note lists its assumptions and a specific “what this does not tell you”, then gets checked against the sources before it is handed over.</span>
+              <span lang="zh">每份报告都列出假设，并写明这次结果“不能说明什么”；交付前还会对照来源核查一遍。</span>
+            </div>
+            <div class="panel">
+              <span class="step-no">04</span>
+              <b><span lang="en">Scoreable</span><span lang="zh">可以结算</span></b>
+              <span lang="en">DCF and ranking readings can be logged in the same ledger as stock-signal and settled against SPY, so the methods can be compared.</span>
+              <span lang="zh">DCF 和排名的结论可以记进与 stock-signal 相同的台账，到期对照 SPY 结算，用来比较不同方法。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tested">
+        <div class="wrap">
+          <h2><span lang="en">Tested, Including the Bad News</span><span lang="zh">实测结果，坏消息也照实写</span></h2>
+          <p>
+            <span lang="en">The multi-factor rank was backtested on 34 large-cap tech names from 2012, using only filings that were public on each rebalance date. Its calls (top third bullish, bottom third bearish) were right in 48.2% of cases (1,820 of 3,778). Simply calling every name bullish was right 53.6% of the time. The top third minus the bottom third averaged −0.27 percentage points per rebalance (t = −0.78): <b>no separation</b>. This is published because a tool that only shows its wins is not a research tool.</span>
+            <span lang="zh">多因子排名用 34 只大盘科技股、从 2012 年起做了回测，每个调仓日只用当时已公开的财报。它的结论（排名前三分之一偏多、后三分之一偏空）命中率是 48.2%（3,778 条中 1,820 条）；每只都看多的命中率是 53.6%。前三分之一减后三分之一，平均每期 −0.27 个百分点（t = −0.78），<b>看不出区分能力</b>。照实公开，是因为只展示成功案例的工具算不上研究工具。</span>
+          </p>
+          <figure class="tool-figure">
+            <img lang="en" src="fig1_hit_rate_en.png" alt="Hit rates on 34 large-cap tech names: factor rank 48.2%, one-month momentum 50.3%, always bullish 53.6%" width="1440" height="768" loading="lazy" />
+            <img lang="zh" src="fig1_hit_rate_zh.png" alt="34 只大盘科技股的命中率：多因子排名 48.2%，1 个月动量 50.3%，永远偏多 53.6%" width="1440" height="768" loading="lazy" />
+            <figcaption>
+              <span lang="en">Backtest, not a forecast. Rebalanced every 20 trading days; next 20 trading days versus SPY.</span>
+              <span lang="zh">回测结果，不是预测。每 20 个交易日调仓，看其后 20 个交易日相对 SPY 的表现。</span>
+            </figcaption>
+          </figure>
+          <p>
+            <span lang="en">A forward test comparing stock-signal, the rule-based DCF, the factor rank and two baselines is running; round 1 settles after the close on 2026-12-28.</span>
+            <span lang="zh">对比 stock-signal、规则化 DCF、多因子排名和两条基准的往后实测正在进行，第 1 轮在 2026-12-28 收盘后结算。</span>
+          </p>
+          <p>
+            <a href="https://github.com/Rexmiao/equity-research/blob/main/comparison/REPORT_2026-11.en.md" target="_blank" rel="noopener"><span lang="en">Read the full comparison report on GitHub</span><span lang="zh">在 GitHub 阅读完整对比研报（英文）</span></a>
+            ·
+            <a href="https://github.com/Rexmiao/equity-research/blob/main/comparison/REPORT_2026-11.md" target="_blank" rel="noopener"><span lang="en">Chinese version</span><span lang="zh">中文版</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="wrap">
+          <h2><span lang="en">Install</span><span lang="zh">安装</span></h2>
+          <div class="tool-grid">
+            <div class="panel">
+              <b>Claude Code</b>
+              <span lang="en">Unzip into your skills folder so you have <code>~/.claude/skills/stock-playbook/SKILL.md</code>, then start a new session and ask, for example, “build a DCF for MU” or “review my trades in journal.csv”.</span>
+              <span lang="zh">解压到技能目录，得到 <code>~/.claude/skills/stock-playbook/SKILL.md</code>，然后新开一个会话，比如说“给 MU 做 DCF”或“复盘 journal.csv 里的交易”。</span>
+            </div>
+            <div class="panel">
+              <b><span lang="en">Claude Apps</span><span lang="zh">Claude 应用</span></b>
+              <span lang="en">Upload the .zip in your Claude skills settings. The plays need code execution to run their scripts; without it the numbers are not script-produced and the note says so.</span>
+              <span lang="zh">在 Claude 的技能设置里上传这个压缩包。各模块需要能执行代码的环境来运行脚本；如果不能执行代码，数字就不是脚本算出来的，报告里会注明这一点。</span>
+            </div>
+            <div class="panel">
+              <b><span lang="en">Requirements</span><span lang="zh">需要什么</span></b>
+              <span lang="en">Python 3.9 or later (standard library; matplotlib optional for charts). Web access for SEC data and prices. A read-only broker quote tool is used for option chains if you have one.</span>
+              <span lang="zh">Python 3.9 以上（只用标准库；画图可选装 matplotlib）。能上网读取 SEC 数据和行情。如果装了只读的券商行情工具，期权链会用到它。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cost">
+        <div class="wrap">
+          <h2><span lang="en">What It Costs</span><span lang="zh">成本</span></h2>
+          <p>
+            <span lang="en"><b>Inside Claude apps</b>: a run uses your plan allowance, with no separate charge. The scripts themselves cost nothing; the model's work is reading filings, setting inputs and writing the note.</span>
+            <span lang="zh"><b>在 Claude 应用里运行</b>：用的是你订阅的额度，不另外收费。脚本本身不花钱，模型的工作是读财报、设定输入和写报告。</span>
+          </p>
+          <p>
+            <span lang="en"><b>As your own program calling a model API</b>, it is billed per token. A playbook run has not been measured yet, so start from the stock-signal figures: expect less for plays that read little text (backtests, journal review) and more for the 10-K diff.</span>
+            <span lang="zh"><b>写成自己的程序调用模型 API</b> 时按用量计费。playbook 的单次用量还没有实测过，可以先参考 stock-signal 的数字：读文字少的模块（回测、日志复盘）会更低，10-K 对比会更高。</span>
+          </p>
+          <p>
+            <a href="../stock-signal/index.html#cost"><span lang="en">stock-signal: the companion skill and its measured cost</span><span lang="zh">stock-signal：配套技能及实测成本</span></a>
+          </p>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="wrap">
+          <h2><span lang="en">Limits</span><span lang="zh">局限</span></h2>
+          <ul class="plain">
+            <li>
+              <span lang="en">Reading SEC XBRL is mechanical: concept names vary between companies, so check the figures your conclusion depends on against the filing.</span>
+              <span lang="zh">读取 SEC XBRL 数据是机械的，各公司的科目名称不尽相同，结论所依赖的数字要对照原始文件核对。</span>
+            </li>
+            <li>
+              <span lang="en">A backtest is history under stated rules; a DCF is the consequence of its assumptions. Neither is a forecast.</span>
+              <span lang="zh">回测是按既定规则重演历史，DCF 是一组假设推出的结果，两者都不是预测。</span>
+            </li>
+            <li>
+              <span lang="en">Small samples prove nothing; the scripts flag them.</span>
+              <span lang="zh">样本太小说明不了什么，脚本会标出来。</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          <span lang="en">Lévy Quant research tools. For research and education only. Not investment advice.</span>
+          <span lang="zh">Lévy Quant 研究工具，仅供研究与教育，不构成投资建议。</span>
+        </p>
+        <p><a href="../index.html"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a> · <a href="../stock-signal/index.html">stock-signal</a> · <a href="https://levyquant.ai/" target="_blank" rel="noopener">levyquant.ai</a> · <a href="https://github.com/Rexmiao/equity-research" target="_blank" rel="noopener">GitHub</a></p>
+      </div>
+    </footer>
+
+    <script>
+      // Language and theme, with the same keys and rules as the Research Desk home page:
+      // English by default, a choice lasts for this tab's visit only, ?lang= wins.
+      (function () {
+        "use strict";
+        var root = document.documentElement;
+        function store(key, value) {
+          try {
+            if (value === undefined) return window.sessionStorage.getItem(key);
+            window.sessionStorage.setItem(key, value);
+          } catch (e) {
+            /* storage may be blocked; the page works without it */
+          }
+          return null;
+        }
+        try {
+          window.localStorage.removeItem("lq-lang");
+        } catch (e) {
+          /* storage may be blocked */
+        }
+        function setLang(lang) {
+          root.setAttribute("data-lang", lang);
+          root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+          document.getElementById("lang-btn").setAttribute("aria-checked", String(lang === "en"));
+          document.title = lang === "zh" ? "stock-playbook 技能 · Lévy Quant 研究台" : "stock-playbook Skill · Lévy Quant Research Desk";
+        }
+        var q = new URLSearchParams(window.location.search).get("lang");
+        var lang = q === "zh" || q === "en" ? q : store("lq-lang") || "en";
+        if (q === "zh" || q === "en") store("lq-lang", q);
+        setLang(lang === "zh" ? "zh" : "en");
+        if (store("lq-theme") === "light") root.setAttribute("data-theme", "light");
+        document.getElementById("lang-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+          store("lq-lang", next);
+          setLang(next);
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", next);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {
+            /* the address is a convenience */
+          }
+        });
+        document.getElementById("theme-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          store("lq-theme", next);
+        });
+      })();
+    </script>
+  </body>
+</html>
