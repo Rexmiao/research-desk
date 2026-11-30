@@ -267,3 +267,101 @@ a.stat-link span {
   font-size: 0.85rem;
   color: var(--text-light);
 }
+
+/* Home page: "How a Note Is Made" as a row of four steps near the foot of the page. */
+.how-sec {
+  padding: 2.2rem 0 2.6rem;
+  border-top: 1px solid var(--divider);
+}
+
+.how-sec h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+/* Home page hero: research on the left, the skills card on the right, spanning the same width as the content below. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 2rem;
+  align-items: end;
+}
+
+.hero-main .search {
+  max-width: none;
+}
+
+.hero-main .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hero-main .stat {
+  min-width: 0;
+}
+
+.skills-card {
+  padding: 1rem 1.1rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-top: 2px solid var(--accent);
+  border-radius: 6px;
+}
+
+.skills-card .label {
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--divider);
+}
+
+.skill-row:hover {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.skill-row b {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.skill-row:hover b,
+.skill-row:hover .skill-go {
+  color: var(--accent-hover);
+}
+
+.skill-row .skill-go {
+  font-size: 1.15rem;
+}
+
+.skills-card-foot {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-main .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

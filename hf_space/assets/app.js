@@ -341,7 +341,7 @@
       box.appendChild(el("p", "picker-more"));
     }
     var all = tickerItems();
-    box.querySelector(".picker-label").textContent = t("Ticker or sector", "标的或行业");
+    box.querySelector(".picker-label").textContent = t("Ticker, sector or topic", "标的、行业或主题");
     box.querySelector(".picker-input").placeholder = t("Type to find, e.g. NVDA", "输入查找，例如 NVDA");
 
     var current = box.querySelector(".picker-current");
@@ -501,7 +501,8 @@
       [String(state.equity.length), t("Earnings & Sector Reports", "财报与行业报告")],
       ["4", t("Factors · stock-signal Skill →", "个因子 · stock-signal 技能 →"), "stock-signal/index.html"],
       ["10", t("Plays · stock-playbook Skill →", "个模块 · stock-playbook 技能 →"), "stock-playbook/index.html"],
-      [String(uniq(state.reports.concat(state.equity), "ticker").length), t("Tickers & Sectors", "标的与行业")],
+      ["4", t("Indicators · Treasury and Credit Skill →", "个指标 · 美债信用技能 →"), "treasury-credit-analysis/index.html"],
+      [String(uniq(state.reports.concat(state.equity), "ticker").length), t("Tickers & Topics", "标的与主题")],
       [dates.length ? dates[dates.length - 1] : "–", t("Latest", "最新日期")],
     ];
     stats.replaceChildren.apply(
