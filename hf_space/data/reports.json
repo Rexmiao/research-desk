@@ -2,6 +2,26 @@
   "built": "2026-11-30",
   "reports": [
     {
+      "id": "us-rates-credit-2026-11-30",
+      "ticker": "US Macro",
+      "kind": "macro",
+      "date": "2026-11-30",
+      "title_en": "U.S. Treasury Yields, Term Spreads and Credit Conditions: Research as of November 30, 2026",
+      "title_zh": "美债收益率、期限利差与信用条件：2026-11-30研究",
+      "summary_en": "Treasury observations through Nov 27: 2Y 4.69%, 10Y 4.94%, and a +25 bp spread. The latest step is a small bear steepening, while the five-session window remains bull flattening. Explains yields, inversion and HY OAS without universal danger lines or equity forecasts; credit figures remain at the provider's source.",
+      "summary_zh": "财政部数据截至 11 月 27 日：2Y 4.69%、10Y 4.94%、利差 +25bp。最新一步轻微熊陡，五日窗口仍为牛平。解释收益率、倒挂及 HY OAS，不设统一危险线、不预测股市；信用数值保留在数据方原始入口。",
+      "model": "OpenAI Codex",
+      "provider": "OpenAI",
+      "data": "U.S. Treasury; FRED source documentation",
+      "language": "zh",
+      "status": "reviewed",
+      "approved": "2026-11-30, by the user after reviewing the current-template preview; Research Desk article and skill, homepage News link only",
+      "source_file": "2026-11-30_US_rates-credit.md",
+      "sources": 7,
+      "path": "data/reports/us-rates-credit-2026-11-30.md",
+      "path_en": "data/reports/us-rates-credit-2026-11-30.en.md"
+    },
+    {
       "id": "sndk-snapshot-2026-11-29",
       "ticker": "SNDK",
       "kind": "snapshot",

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>treasury-credit-analysis Skill · Lévy Quant Research Desk</title>
+<meta name="description" content="A dated U.S. Treasury curve and credit research workflow: 2Y, 10Y, curve changes, inversion, HY OAS, source vintages and conditional equity implications. Generic skill download; no account data or index history." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/site.css?v=20261130-rates-review1" /><link rel="stylesheet" href="../assets/tool.css?v=20261130-rates-review1" />
+</head><body class="tool">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a><header class="nav"><div class="wrap"><a class="brand" href="https://levyquant.ai/" target="_blank" rel="noopener">Lévy Quant</a><a class="brand-sub" href="../index.html"><span lang="en">Research Desk</span><span lang="zh">研究台</span></a><nav class="nav-links" aria-label="Sections"><a href="#method"><span lang="en">Method</span><span lang="zh">方法</span></a><a href="#download"><span lang="en">Download</span><span lang="zh">下载</span></a><a href="#sources"><span lang="en">Sources</span><span lang="zh">来源</span></a><a href="#example"><span lang="en">Research Note</span><span lang="zh">研究任务</span></a></nav><div class="controls"><button type="button" id="lang-btn" class="lang-switch" role="switch" aria-checked="true" aria-label="Language: Chinese or English / 语言：中文或英文"><span class="ls-opt" data-l="zh">中</span><span class="ls-opt" data-l="en">EN</span><span class="ls-thumb" aria-hidden="true"></span></button><button type="button" id="theme-btn"><span lang="en">Light</span><span lang="zh">浅色</span></button></div></div></header><main id="main"><section class="hero"><div class="wrap"><p class="eyebrow"><span lang="en">Reusable Research Skill</span><span lang="zh">可复用研究技能</span></p><h1><span lang="en">Treasury and Credit, With Dates Before Narratives</span><span lang="zh">美债与信用：先核日期，再讲原因</span></h1><p class="lede"><span lang="en">An independently written skill for 2Y and 10Y yields, the 10Y−2Y spread and HY credit compensation. It keeps data vintages, arithmetic, interpretations and scenarios separate.</span><span lang="zh">独立编写的研究技能，围绕 2Y、10Y、10Y−2Y 与 HY 信用补偿，把数据批次、计算、解释和情景分开。</span></p><p class="callout"><span lang="en"><b>This page explains a workflow.</b> The download contains generic instructions and references, not a model, live-data service, personal positions or licensed index history. Running it requires your own compatible agent and data access.</span><span lang="zh"><b>本页介绍研究流程。</b>下载内容是通用说明与引用，不是模型或实时数据服务，不含个人持仓或第三方指数历史。运行需要你自己的兼容代理及数据访问。</span></p><div class="actions"><a class="btn" href="treasury-credit-analysis.zip" download><span lang="en">Download the Skill (.zip)</span><span lang="zh">下载技能（.zip）</span></a><a class="btn alt" href="../index.html?note=us-rates-credit-2026-11-30"><span lang="en">Read the Dated Research Note</span><span lang="zh">阅读带日期的研究任务</span></a></div></div></section><section id="method"><div class="wrap"><h2><span lang="en">The Method</span><span lang="zh">研究方法</span></h2><p class=""><span lang="en">First check the observation date, units and source. Then calculate changes on matched dates. Only then discuss what the curve and credit conditions might mean.</span><span lang="zh">先核观测日期、单位与来源，再按相同日期计算变化，最后才讨论曲线和信用条件可能代表什么。</span></p><div class="table-scroll"><table class="data-table"><thead><tr><th><span lang="en">Question</span><span lang="zh">问题</span></th><th><span lang="en">What the Skill Checks</span><span lang="zh">技能核对什么</span></th></tr></thead><tbody><tr><th><span lang="en">2Y and 10Y</span><span lang="zh">2Y 与 10Y</span></th><td><span lang="en">Market yield versus coupon; expected short-rate paths and term premium; latest observation versus query time.</span><span lang="zh">市场收益率与票息；预期短率路径及期限溢价；最新观测与查询时间。</span></td></tr><tr><th><span lang="en">Curve</span><span lang="zh">曲线</span></th><td><span lang="en">10Y−2Y in basis points; shape versus movement; bull/bear steepening and flattening; opposite-direction twists.</span><span lang="zh">用基点表示 10Y−2Y；形状与变化；牛陡、牛平、熊陡、熊平及两端反向扭转。</span></td></tr><tr><th><span lang="en">Inversion</span><span lang="zh">倒挂</span></th><td><span lang="en">A risk signal rather than a recession clock; the New York Fed's 10Y−3M model is a different indicator.</span><span lang="zh">是风险信号而非衰退倒计时；纽约联储 10Y−3M 模型对应另一指标。</span></td></tr><tr><th><span lang="en">Credit and stocks</span><span lang="zh">信用与股票</span></th><td><span lang="en">HY OAS definition, breadth and persistence; no universal danger lines, default probabilities or mechanical equity forecasts.</span><span lang="zh">HY OAS 定义、广度与持续性；不设统一危险线，不冒充违约概率，不机械预测股票。</span></td></tr></tbody></table></div></div></section><section id="download"><div class="wrap"><h2><span lang="en">Download and Run</span><span lang="zh">下载与运行</span></h2><p class=""><span lang="en">Unzip the archive and install the treasury-credit-analysis folder in a compatible agent's skills directory, following that agent's instructions. The package has SKILL.md and references/sources.md. It does not bundle the upstream FRED client or third-party skills.</span><span lang="zh">解压后，按兼容代理自身的安装说明，将 treasury-credit-analysis 文件夹放进技能目录。包内只有 SKILL.md 与 references/sources.md，不打包上游 FRED 客户端或第三方技能。</span></p><p class=""><span lang="en">The preferred data route uses an installed us-macro-data skill and your already configured FRED API key. Without a key, the workflow can use official public-source fallbacks and must disclose failures and stale data. Model or data-provider charges depend on your own setup; this site does not run the skill.</span><span lang="zh">首选数据路径是已安装的 us-macro-data 与你已配置的 FRED API key；没有 key 时可使用官方公开来源回退，但必须说明失败与滞后。模型或数据成本取决于你自己的配置，本站不运行技能。</span></p><p class="small">SHA-256: <code style="overflow-wrap:anywhere">4866b992a3926a4b732ae2d7923f52bf1c38da6fae65c136073c34f422e1f7f5</code></p><p><a href="skill/treasury-credit-analysis/SKILL.md"><span lang="en">Read SKILL.md</span><span lang="zh">阅读 SKILL.md</span></a> · <a href="skill/treasury-credit-analysis/references/sources.md"><span lang="en">Read Sources and Provenance</span><span lang="zh">阅读来源与出处</span></a></p></div></section><section id="sources"><div class="wrap"><h2><span lang="en">Upstream Sources</span><span lang="zh">上游来源</span></h2><p class=""><span lang="en">This is an independently written integration of three workflows. The upstream implementations and prose are not redistributed in the archive.</span><span lang="zh">这是对三个流程的独立整合，压缩包不再分发上游实现或原文。</span></p><ul class="plain"><li><a href="https://github.com/MunirJalil/repo-us-macro-data/blob/master/SKILL.md" target="_blank" rel="noopener">us-macro-data · MunirJalil</a> — <span lang="en">FRED data, dates and units.</span><span lang="zh">FRED 数据、日期与单位。</span></li><li><a href="https://github.com/CaseMark/skills/blob/main/skills/finance/analyzing-yield-curves/SKILL.md" target="_blank" rel="noopener">analyzing-yield-curves · CaseMark</a> — <span lang="en">Curve shape and rate expectations.</span><span lang="zh">曲线形状与利率预期。</span></li><li><a href="https://github.com/CaseMark/skills/blob/main/skills/finance/analyzing-financial-conditions/SKILL.md" target="_blank" rel="noopener">analyzing-financial-conditions · CaseMark</a> — <span lang="en">Credit, equity, funding and volatility cross-checks.</span><span lang="zh">信用、股票、融资与波动率的交叉核对。</span></li></ul></div></section><section id="example"><div class="wrap"><h2><span lang="en">A Reproducible Question</span><span lang="zh">可复用的提问</span></h2><p class=""><span lang="en">Example prompt: Explain the latest common-date 2Y and 10Y Treasury observations, calculate 10Y−2Y and one-/five-/twenty-session changes, and discuss HY credit direction. Show observation and retrieval times separately. Give conditional interpretations, not a trade.</span><span lang="zh">示例提问：解释最新同日 2Y 和 10Y 美债观测，计算 10Y−2Y 与一／五／二十交易日变化，并讨论 HY 信用方向。观测时间与读取时间分开列，给条件性解释，不给交易指令。</span></p><p><a href="../index.html?note=us-rates-credit-2026-11-30"><span lang="en">Open the November 30 Research Task</span><span lang="zh">打开 11 月 30 日研究任务</span></a></p></div></section><section id="limits"><div class="wrap"><h2><span lang="en">Limits</span><span lang="zh">局限</span></h2><p class=""><span lang="en">A Treasury rally is not automatically bullish for stocks. OAS is not a default probability. No universal HY danger line is supplied. Licensed index observations stay at the source unless redistribution rights have been established. No claims of full-history percentiles or proven causal drivers are made without the required evidence.</span><span lang="zh">美债上涨不自动等于股票利好；OAS 不是违约概率。流程不提供统一 HY 危险线，第三方指数观测在没有再分发权利时保留在原始来源。缺少证据时，不声称全历史分位或已证实的因果驱动。</span></p></div></section></main><footer><div class="wrap"><p class=""><span lang="en">Lévy Quant research tools. For research and education only. Not investment advice.</span><span lang="zh">Lévy Quant 研究工具，仅供研究与教育，不构成投资建议。</span></p><p><a href="../index.html">Research Desk</a> · <a href="https://levyquant.ai/" target="_blank" rel="noopener">levyquant.ai</a> · <a href="https://github.com/Rexmiao/research-desk" target="_blank" rel="noopener">GitHub</a></p></div></footer>    <script>
+      // Language and theme, with the same keys and rules as the Research Desk home page:
+      // English by default, a choice lasts for this tab's visit only, ?lang= wins.
+      (function () {
+        "use strict";
+        var root = document.documentElement;
+        function store(key, value) {
+          try {
+            if (value === undefined) return window.sessionStorage.getItem(key);
+            window.sessionStorage.setItem(key, value);
+          } catch (e) {
+            /* storage may be blocked; the page works without it */
+          }
+          return null;
+        }
+        try {
+          window.localStorage.removeItem("lq-lang");
+        } catch (e) {
+          /* storage may be blocked */
+        }
+        function setLang(lang) {
+          root.setAttribute("data-lang", lang);
+          root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+          document.getElementById("lang-btn").setAttribute("aria-checked", String(lang === "en"));
+          document.title = lang === "zh" ? "treasury-credit-analysis 技能 · Lévy Quant 研究台" : "treasury-credit-analysis Skill · Lévy Quant Research Desk";
+        }
+        var q = new URLSearchParams(window.location.search).get("lang");
+        var lang = q === "zh" || q === "en" ? q : store("lq-lang") || "en";
+        if (q === "zh" || q === "en") store("lq-lang", q);
+        setLang(lang === "zh" ? "zh" : "en");
+        if (store("lq-theme") === "light") root.setAttribute("data-theme", "light");
+        document.getElementById("lang-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+          store("lq-lang", next);
+          setLang(next);
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", next);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          } catch (e) {
+            /* the address is a convenience */
+          }
+        });
+        document.getElementById("theme-btn").addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+          root.setAttribute("data-theme", next);
+          store("lq-theme", next);
+        });
+      })();
+    </script>
+</body></html>
