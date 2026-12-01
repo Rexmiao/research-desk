@@ -559,6 +559,64 @@
       });
   }
 
+  // Formula support is local and loaded only for notes with display equations.
+  var researchMathReady = null;
+  var researchMathQueue = Promise.resolve();
+  var readerGeneration = 0;
+
+  function ensureResearchMath() {
+    if (!researchMathReady) {
+      researchMathReady = new Promise(function (resolve, reject) {
+        // Do not enable TeX URL/HTML/require/autoload extensions on published notes.
+        window.MathJax = {
+          tex: { packages: ["base", "ams"], inlineMath: [], displayMath: [["\\[", "\\]"]] },
+          svg: { fontCache: "none" },
+          options: { enableMenu: false },
+          startup: { typeset: false },
+        };
+        var script = document.createElement("script");
+        script.src = "assets/vendor/mathjax-3.2.0-tex-svg.js";
+        script.async = true;
+        script.onload = function () {
+          if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) {
+            reject(new Error("Formula runtime did not initialize"));
+            return;
+          }
+          MathJax.startup.promise.then(resolve, reject);
+        };
+        script.onerror = function () {
+          script.remove();
+          researchMathReady = null;
+          reject(new Error("Formula runtime could not be loaded"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return researchMathReady;
+  }
+
+  function clearResearchMath(body) {
+    if (window.MathJax && typeof MathJax.typesetClear === "function") MathJax.typesetClear([body]);
+  }
+
+  function typesetResearchMath(body, generation) {
+    var blocks = Array.from(body.querySelectorAll(".research-math"));
+    if (!blocks.length) return;
+    researchMathQueue = researchMathQueue
+      .then(ensureResearchMath)
+      .then(function () {
+        // A language/note switch may have replaced the body while the runtime loaded.
+        if (generation !== readerGeneration || !body.isConnected) return;
+        return MathJax.typesetPromise(blocks).then(function () {
+          if (generation !== readerGeneration) MathJax.typesetClear(blocks);
+        });
+      })
+      .catch(function (error) {
+        // Keep the escaped TeX readable if rendering is unavailable.
+        console.error("Research formula rendering failed", error);
+      });
+  }
+
   function renderMarkdown(md, prefix) {
     var parts = md.replace(/\r/g, "").split(/^Sources:\s*$/m);
     var lines = parts[0].split("\n");
@@ -576,7 +634,23 @@
       var ul = /^\s*[-*]\s+(.*)$/.exec(line);
       var ol = /^\s*\d+\.\s+(.*)$/.exec(line);
       var quote = /^\s*>\s?(.*)$/.exec(line);
-      if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+      // Display equations are isolated from Markdown and escaped before MathJax.
+      if (/^\$\$[ \t]*$/.test(line.trim())) {
+        var mathEnd = i + 1;
+        while (mathEnd < lines.length && !/^\$\$[ \t]*$/.test(lines[mathEnd].trim())) mathEnd++;
+        if (mathEnd < lines.length) {
+          closeList();
+          html.push('<div class="research-math" role="math">\\[' + esc(lines.slice(i + 1, mathEnd).join("\n")) + '\\]</div>');
+          i = mathEnd;
+          continue;
+        }
+      }
+      // Only same-site PNGs in a research asset folder; no URLs, traversal or attributes.
+      var figure = /^!\[([^\]]*)\]\((assets\/research\/[a-z0-9-]+\/[a-z0-9-]+\.png)\)$/.exec(line.trim());
+      if (figure) {
+        closeList();
+        html.push('<figure class="research-figure"><img src="' + figure[2] + '" alt="' + esc(figure[1]) + '" loading="lazy" decoding="async"></figure>');
+      } else if (/^\s*\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
         closeList();
         var head = cells(line);
         var rows = [];
@@ -662,6 +736,7 @@
   }
 
   function openReader(r) {
+    var generation = ++readerGeneration;
     var dialog = document.getElementById("reader");
     var body = document.getElementById("reader-body");
     document.getElementById("reader-title").textContent = zh() ? r.title_zh : r.title_en;
@@ -693,6 +768,7 @@
     }
     var bodyPath = useEn ? r.path_en : r.path;
     body.setAttribute("lang", useEn ? "en" : "zh-CN");
+    clearResearchMath(body);
     body.textContent = t("Loading…", "加载中…");
     if (!dialog.open) {
       if (typeof dialog.showModal === "function") dialog.showModal();
@@ -706,8 +782,9 @@
       })
       .then(function (md) {
         // A slower earlier request must not overwrite the note or language chosen since.
-        if (state.current !== r || bodyPath !== (!zh() && r.path_en ? r.path_en : r.path)) return;
+        if (generation !== readerGeneration || state.current !== r || bodyPath !== (!zh() && r.path_en ? r.path_en : r.path)) return;
         body.innerHTML = renderMarkdown(md, r.id);
+        typesetResearchMath(body, generation);
         dialog.scrollTop = 0;
       })
       .catch(function () {

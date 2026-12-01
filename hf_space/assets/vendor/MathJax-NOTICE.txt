@@ -1,0 +1,5 @@
+MathJax 3.2.0, unmodified tex-svg component bundle.
+Project: MathJax / The MathJax Consortium.
+Licensed under Apache License 2.0; see MathJax-LICENSE.txt.
+Upstream: https://github.com/mathjax/MathJax/tree/3.2.0
+Bundle: https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-svg.js

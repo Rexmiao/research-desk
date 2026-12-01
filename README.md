@@ -43,3 +43,10 @@ The bilingual macro note uses the existing `?note=us-rates-credit-2026-11-30` re
 Requirements: [English specification](RESEARCH_DESK_SPEC.md), [Chinese specification](RESEARCH_DESK_SPEC.zh-CN.md). Working-site sources and the publish manifest must stay synchronized with `hf_space/`; pushing GitHub alone does not deploy the HF static Space.
 
 The site uses the approved two-column homepage template, with three entries in its unified skills card and four content-statistic tiles. The Chinese display name of stock-playbook is 股票十因子; its ten analysis modules and technical identifier are unchanged. See TC-009 and TC-010 in the paired specifications.
+
+## AI credit risk methods (approved November 30, 2026)
+
+The bilingual note opens directly at https://research.levyquant.ai/?note=ai-credit-risk-method-2026-11-30 . It separates Treasury yields, CDS quotes and contractual funding costs; tests financing price, availability and terms; and distinguishes modeled marks from observed bad debt. Each language contains the four approved figures and five displayed formulas with intuitive explanations. Historical CDS quotes retain their source dates. The source PDF and raw audit records remain private.
+
+The reader supports allowlisted local research PNGs and display mathematics through a lazily loaded, self-hosted MathJax 3.2.0 SVG runtime. MathJax is Apache-2.0 licensed; see `hf_space/assets/vendor/MathJax-LICENSE.txt`. Existing notes, session-only language selection and the reviewed-only export remain unchanged. Website approval does not authorize sending an X post.
+

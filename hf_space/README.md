@@ -21,3 +21,5 @@ Lévy Quant 的定性研究笔记：每个数字都带出处，每篇标明写�
 Treasury and credit method: `treasury-credit-analysis/index.html`. The generic skill package contains instructions and references only. ICE numerical observations/history and private account material are not redistributed. The author approved the November 30 Treasury and credit note and skill for publication after reviewing the current-template preview.
 
 美债与信用方法页：treasury-credit-analysis/index.html。通用下载仅含说明与引用，不再分发 ICE 数值观测／历史或私人账户资料；作者查看新版模板预览后，已同意 11 月 30 日美债信用正文与技能公开。
+
+AI credit risk methods: the approved bilingual note `ai-credit-risk-method-2026-11-30` includes four figures per language and displayed mathematics. Local PNG paths are allowlisted; MathJax 3.2.0 is self-hosted and lazily loaded under Apache-2.0 (assets/vendor/MathJax-LICENSE.txt and MathJax-NOTICE.txt). Raw PDFs, private previews and unapproved notes are not exported.

@@ -2,6 +2,26 @@
   "built": "2026-11-30",
   "reports": [
     {
+      "id": "ai-credit-risk-method-2026-11-30",
+      "ticker": "AI Credit",
+      "kind": "macro",
+      "date": "2026-11-30",
+      "title_zh": "AI 信用压力怎么读：利率、融资瓶颈与实际坏账的边界",
+      "title_en": "Reading AI Credit Stress: Rates, Funding Bottlenecks and Evidence of Bad Debt",
+      "summary_zh": "按纠正版分开美债、CDS与项目融资成本；用价格、资金数量和条款检验融资瓶颈，明确模型重估不能当实际坏账率。",
+      "summary_en": "Separates Treasury yields, CDS and project funding costs; tests financing price, availability and terms, while distinguishing model marks from observed bad debt.",
+      "model": "OpenAI Codex",
+      "provider": "OpenAI",
+      "data": "Author corrected PDF; Groundbreaker; Treasury/Fed/NYFed; SEC",
+      "language": "zh",
+      "status": "reviewed",
+      "approved": "2026-11-30, explicitly approved by the user after the complete bilingual four-figure preview; website publication only, X preview pending",
+      "source_file": "2026-11-30_AI_credit_framework.md",
+      "sources": 13,
+      "path": "data/reports/ai-credit-risk-method-2026-11-30.md",
+      "path_en": "data/reports/ai-credit-risk-method-2026-11-30.en.md"
+    },
+    {
       "id": "us-rates-credit-2026-11-30",
       "ticker": "US Macro",
       "kind": "macro",

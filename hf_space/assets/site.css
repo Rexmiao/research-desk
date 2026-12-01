@@ -1011,3 +1011,48 @@ footer p {
     transition: none;
   }
 }
+
+/* Research figures and display equations stay aligned with the reader text. */
+.prose .research-figure {
+  margin: 1.1rem 0;
+  max-width: 100%;
+}
+
+.prose .research-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+}
+
+.prose .research-math {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.7rem 0;
+}
+
+.prose .research-math mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@media (max-width: 600px) {
+  .reader-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .reader-actions {
+    align-self: flex-end;
+    order: -1;
+  }
+
+  .reader-bar > div:first-child {
+    width: 100%;
+    min-width: 0;
+  }
+}
